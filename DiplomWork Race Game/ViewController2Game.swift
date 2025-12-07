@@ -17,11 +17,13 @@ class ViewController2Game: UIViewController {
     var carWidhth = CGFloat()
     var carHeight = CGFloat()
     var startCarOffsetInset = CGFloat()
+    var carCurrentLeftOffset: CGFloat = 0
+    var carCurrentRightOffset: CGFloat = 0
     var speedDurationForAnimation = 3.0                      //speed changing (programm)
     var recognizer = UIGestureRecognizer()
     var longTap = UILongPressGestureRecognizer()
     var timer = Timer()
-    var xCarMotion: CGFloat = 20                             //long cornering change
+    var xCarMotion: CGFloat = 20                           //long cornering change
     var standartDuration: Double = 0.3
     var standartOffsetInset: CGFloat = 45
     var standartOffsetButtonsSustem: CGFloat = 16
@@ -151,12 +153,12 @@ class ViewController2Game: UIViewController {
         roadFrameContainer.addSubview(imageRoad)
         roadFrameContainer.addSubview(imageRoad2)
         roadFrameContainer.addSubview(imageRoad3)
+        motionObjectContainer.addSubview(car) // добавить препятствия перед авто что бы она проезжала снизу
         motionObjectContainer.addSubview(leftRoadContainer)
         motionObjectContainer.addSubview(rightRoadContainer)
         view.addSubview(buttonStart)
         view.addSubview(buttonLeft)
         view.addSubview(buttonRight)
-        motionObjectContainer.addSubview(car)
         view.addSubview(timerLabel)
         view.addSubview(backButton)
         
@@ -213,9 +215,13 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.height.equalTo(screenHeight*coeficiente)
         }
+        
+        carCurrentLeftOffset = startCarOffsetInset // проба перемещений через констрейнтс из за лэйаут бага
+        carCurrentRightOffset = startCarOffsetInset
+        
         car.snp.makeConstraints { make in
-            make.left.equalTo(motionObjectContainer).offset(startCarOffsetInset)
-            make.right.equalTo(motionObjectContainer).inset(startCarOffsetInset)
+            make.left.equalTo(motionObjectContainer).offset(carCurrentLeftOffset)
+            make.right.equalTo(motionObjectContainer).inset(carCurrentRightOffset)
             make.bottom.equalTo(roadFrameContainer).inset(75)
             make.width.equalTo(carWidhth)
             make.height.equalTo(carHeight)
@@ -417,19 +423,42 @@ class ViewController2Game: UIViewController {
     
     func carMoveInButtonLeftAction(){
         car.image = UIImage(named: "evoXLeft")
+            carCurrentLeftOffset -= 5
+            carCurrentRightOffset += 5
+        car.snp.remakeConstraints { make in
+            make.left.equalTo(motionObjectContainer).offset(carCurrentLeftOffset)
+            make.right.equalTo(motionObjectContainer).inset(carCurrentRightOffset)
+            make.bottom.equalTo(roadFrameContainer).inset(75)
+            make.width.equalTo(carWidhth)
+            make.height.equalTo(carHeight)
+        }
         UIView.animate(withDuration: standartDuration) {
-            self.car.center.x -= 5
+//            self.car.center.x -= 5
+//            self.car.transform = self.car.transform.translatedBy(x: -5, y: 0)
+            self.view.layoutIfNeeded()
+            
         } completion: { _ in
             self.car.image = UIImage(named: "evoX")
         }
-        view.layoutIfNeeded()
+        self.view.layoutIfNeeded()
     }
     
     func carMoveInButtonLeftActionLinear(){
         timer = Timer.scheduledTimer(withTimeInterval: standartDuration, repeats: true) { timer in
             if self.buttonLeft.isTouchInside == true {
                 UIView.animate(withDuration: self.standartDuration, delay: 0, options: .curveLinear) {
-                    self.car.center.x -= self.xCarMotion
+                    self.carCurrentLeftOffset -= self.xCarMotion
+                    self.carCurrentRightOffset += self.xCarMotion
+                    self.car.snp.remakeConstraints { make in
+                        make.left.equalTo(self.motionObjectContainer).offset(self.carCurrentLeftOffset)
+                        make.right.equalTo(self.motionObjectContainer).inset(self.carCurrentRightOffset)
+                        make.bottom.equalTo(self.roadFrameContainer).inset(75)
+                        make.width.equalTo(self.carWidhth)
+                        make.height.equalTo(self.carHeight)
+                    }
+//                    self.car.center.x -= self.xCarMotion
+//                    self.car.transform = self.car.transform.translatedBy(x: -self.xCarMotion, y: 0)
+                    self.view.layoutIfNeeded()
                 }
                 self.view.layoutIfNeeded()
             }
@@ -439,7 +468,8 @@ class ViewController2Game: UIViewController {
     
     func carStop(){
         self.timer.invalidate()
-        self.car.center.x += 0
+//        self.car.center.x += 0
+        self.car.transform = self.car.transform.translatedBy(x: 0, y: 0)
         self.view.layoutIfNeeded()
     }
     
@@ -470,7 +500,8 @@ class ViewController2Game: UIViewController {
     func carMoveInButtonRightAction(){
         car.image = UIImage(named: "evoXRight")
         UIView.animate(withDuration: standartDuration) {
-            self.car.center.x += 5
+//            self.car.center.x += 5
+            self.car.transform = self.car.transform.translatedBy(x: +5, y: 0)
         } completion: { _ in
             self.car.image = UIImage(named: "evoX")
         }
@@ -493,7 +524,8 @@ class ViewController2Game: UIViewController {
         timer = Timer.scheduledTimer(withTimeInterval: standartDuration, repeats: true) { timer in
             if self.buttonRight.isTouchInside {
                 UIView.animate(withDuration: self.standartDuration, delay: 0, options: .curveLinear) {
-                    self.car.center.x += self.xCarMotion
+//                    self.car.center.x += self.xCarMotion
+                    self.car.transform = self.car.transform.translatedBy(x: +self.xCarMotion, y: 0)
                 }
                 self.view.layoutIfNeeded()
             }
