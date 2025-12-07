@@ -13,22 +13,31 @@ class ViewController2Game: UIViewController {
     var xPositionY:CGFloat = 0
     let screenHeight = UIScreen.main.bounds.height
     let screenWidth = UIScreen.main.bounds.width
+    let coeficiente: Double = 1.8                            //road lenght and speed changing (visual)
     var carWidhth = CGFloat()
     var carHeight = CGFloat()
     var startCarOffsetInset = CGFloat()
-    var speedDurationForAnimation = 3.0
+    var speedDurationForAnimation = 3.0                      //speed changing (programm)
     var recognizer = UIGestureRecognizer()
     var longTap = UILongPressGestureRecognizer()
     var timer = Timer()
-    var xCarMotion: CGFloat = 20
+    var xCarMotion: CGFloat = 20                             //long cornering change
     var standartDuration: Double = 0.3
-    var standartOffsetInset: CGFloat = 120
+    var standartOffsetInset: CGFloat = 45
     var standartOffsetButtonsSustem: CGFloat = 16
     var buttonsStandartOffsetInset: CGFloat = 50
     let standartOfsetInsetForLabels: CGFloat = 25
     let textLabelsSize: CGFloat = 50
-    var pauseController = Int()
-   
+    var loadNametoFunction = UIImageView()
+    var pauseController: Int = 1
+    var arrayStart: [UIImageView] = []
+    var arrayStart2: [UIImageView] = []
+    var arrayStart3: [UIImageView] = []
+    var arrayTrees: [String] = ["tree","tree1","tree2"]
+    var arrayCars: [String] = ["bigCar", "bigCar1", "bigCar2", "bigCar3", "ferarri", "bmwM1"]
+    var arrayCarsR: [String] = ["bigCarR", "bigCarR1", "bigCarR2", "bigCarR3"]
+    var arrayObjects: [UIImageView] = []
+    
     private let backButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("< Back", for: .normal)
@@ -51,7 +60,7 @@ class ViewController2Game: UIViewController {
         button.titleLabel?.font = .systemFont(ofSize: 50, weight: .bold)
         return button
     }()
-
+    
     private let car: UIImageView = {
         let car = UIImageView()
         car.dropShadow(radius: 10)
@@ -70,6 +79,18 @@ class ViewController2Game: UIViewController {
     private let roadFrameContainer: UIView = {
         let frame = UIView()
         return frame
+    }()
+    
+    private let leftRoadContainer: UIImageView = {
+        let object = UIImageView()
+        //        object.backgroundColor = .orange
+        return object
+    }()
+    
+    private let rightRoadContainer: UIImageView = {
+        let object = UIImageView()
+//        object.backgroundColor = .orange
+        return object
     }()
     
     private let motionObjectContainer: UIView = {
@@ -111,7 +132,7 @@ class ViewController2Game: UIViewController {
         return true
     }
     
-//    MARK: Start screen build
+    //    MARK: Start screen build
     func startGame(){
         visualMainViewsBuild()
         imagesNaming()
@@ -127,12 +148,15 @@ class ViewController2Game: UIViewController {
         roadFrameContainer.addSubview(imageRoad)
         roadFrameContainer.addSubview(imageRoad2)
         roadFrameContainer.addSubview(imageRoad3)
+        motionObjectContainer.addSubview(leftRoadContainer)
+        motionObjectContainer.addSubview(rightRoadContainer)
         view.addSubview(buttonStart)
         view.addSubview(buttonLeft)
         view.addSubview(buttonRight)
         motionObjectContainer.addSubview(car)
         view.addSubview(timerLabel)
         view.addSubview(backButton)
+        
     }
     
     func imagesNaming(){
@@ -145,7 +169,6 @@ class ViewController2Game: UIViewController {
         carWidhth = screenWidth/4.5.rounded()
         carHeight = screenHeight/4.5.rounded()
         startCarOffsetInset = (screenWidth - carWidhth)/2.rounded()
-        print(carHeight, carWidhth, startCarOffsetInset)
     }
     
     func mainConstrainsBuildForStartScreen(){
@@ -171,7 +194,7 @@ class ViewController2Game: UIViewController {
         }
         imageRoad.snp.makeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.centerY.equalTo(roadFrameContainer.snp.centerY)
         }
         imageRoad2.snp.makeConstraints { make in
@@ -184,12 +207,13 @@ class ViewController2Game: UIViewController {
         }
         motionObjectContainer.snp.makeConstraints { make in
             make.left.top.equalTo(roadFrameContainer)
-            make.width.height.equalTo(roadFrameContainer)
+            make.width.equalTo(roadFrameContainer)
+            make.height.equalTo(screenHeight*coeficiente)
         }
         car.snp.makeConstraints { make in
             make.left.equalTo(motionObjectContainer).offset(startCarOffsetInset)
             make.right.equalTo(motionObjectContainer).inset(startCarOffsetInset)
-            make.bottom.equalTo(motionObjectContainer).inset(75)
+            make.bottom.equalTo(roadFrameContainer).inset(75)
             make.width.equalTo(carWidhth)
             make.height.equalTo(carHeight)
         }
@@ -202,6 +226,33 @@ class ViewController2Game: UIViewController {
         backButton.snp.makeConstraints { make in
             make.left.top.equalToSuperview().offset(standartOffsetButtonsSustem)
         }
+        
+        leftRoadContainer.snp.makeConstraints { make in
+            make.left.top.bottom.equalToSuperview()
+            make.width.equalTo(50)
+        }
+        
+        rightRoadContainer.snp.makeConstraints { make in
+            make.right.top.bottom.equalToSuperview()
+            make.width.equalTo(leftRoadContainer.snp.width)
+        }
+        pauseController = 6
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        
+        
+        
+        pauseController = 5
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+       
+        
+        
+        pauseController = 4
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        
+        
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -215,14 +266,16 @@ class ViewController2Game: UIViewController {
         buttonLeft.isHidden = true
         buttonRight.isHidden = true
     }
-//    MARK: Road animation block
+    //    MARK: Road animation block
+    
     func motion(){
+        
         pauseController = 1
         roadFrameContainer.bringSubviewToFront(imageRoad)
-        roadFrameContainer.sendSubviewToBack(imageRoad3)
+    roadFrameContainer.sendSubviewToBack(imageRoad3)
         imageRoad.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.top.equalTo(roadFrameContainer.snp.bottom).inset(xPositionY)
         }
         
@@ -230,33 +283,44 @@ class ViewController2Game: UIViewController {
             self.view.layoutIfNeeded()
         } completion: { _ in
             self.motion2()
+            self.deleteTree(array: self.arrayStart)
+            self.arrayStart.removeAll()
         }
     }
     
     func motion2(){
+        self.view.layoutIfNeeded()
+        pauseController = 6
         imageRoad.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad2)
         imageRoad2.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.centerY.equalTo(roadFrameContainer.snp.centerY)
         }
         roadFrameContainer.addSubview(imageRoad)
         roadFrameContainer.sendSubviewToBack(imageRoad)
         imageRoad.snp.makeConstraints { make in
-            make.height.equalTo(roadFrameContainer).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad3.snp.top).inset(standartOffsetInset)
         }
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
         self.motion3()
+        
     }
     
     func motion3(){
+        
         pauseController = 2
         roadFrameContainer.bringSubviewToFront(imageRoad2)
+        for i in arrayStart2 {
+            view.bringSubviewToFront(i)
+        }
         imageRoad2.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.top.equalTo(roadFrameContainer.snp.bottom)
         }
         
@@ -264,32 +328,46 @@ class ViewController2Game: UIViewController {
             self.view.layoutIfNeeded()
         } completion: { _ in
             self.motion4()
+            self.deleteTree(array: self.arrayStart2)
+            self.arrayStart2.removeAll()
         }
     }
     
     func motion4(){
+        self.view.layoutIfNeeded()
+        pauseController = 5
         imageRoad2.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad3)
+        
         imageRoad3.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.centerY.equalTo(roadFrameContainer.snp.centerY)
         }
         roadFrameContainer.addSubview(imageRoad2)
         roadFrameContainer.sendSubviewToBack(imageRoad2)
         imageRoad2.snp.makeConstraints { make in
-            make.height.equalTo(roadFrameContainer).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad.snp.top).inset(standartOffsetInset)
+        }
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        for i in arrayStart2 {
+            view.sendSubviewToBack(i)
         }
         self.motion5()
     }
     
     func motion5(){
+        roadFrameContainer.bringSubviewToFront(imageRoad3)
+        for i in arrayStart3 {
+            view.bringSubviewToFront(i)
+        }
         pauseController = 3
         imageRoad3.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.top.equalTo(roadFrameContainer.snp.bottom)
         }
         
@@ -297,27 +375,37 @@ class ViewController2Game: UIViewController {
             self.view.layoutIfNeeded()
         } completion: { _ in
             self.motion6()
+            self.deleteTree(array: self.arrayStart3)
+            self.arrayStart3.removeAll()
         }
     }
     
     func motion6(){
+        self.view.layoutIfNeeded()
+        pauseController = 6
         imageRoad3.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad)
+        
         imageRoad.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(roadFrameContainer.snp.height).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.centerY.equalTo(roadFrameContainer.snp.centerY)
         }
         roadFrameContainer.addSubview(imageRoad3)
         roadFrameContainer.sendSubviewToBack(imageRoad3)
         imageRoad3.snp.makeConstraints { make in
-            make.height.equalTo(roadFrameContainer).offset(standartOffsetInset)
+            make.height.equalTo(screenHeight*coeficiente)
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad2.snp.top).inset(standartOffsetInset)
         }
+        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        for i in arrayStart3 {
+            view.sendSubviewToBack(i)
+        }
         self.motion()
     }
-// MARK: buttons actions with recognizers
+    // MARK: buttons actions with recognizers
     func buttonStartAction(){
         let action = UIAction{_ in
             self.motion()
@@ -328,7 +416,7 @@ class ViewController2Game: UIViewController {
         }
         buttonStart.addAction(action, for: .touchUpInside)
     }
-//    MARK: "Left" block of code - left direction
+    //    MARK: "Left" block of code - left direction
     func buttonLeftAction(){
         let action = UIAction{_ in
             self.carMoveInButtonLeftAction()
@@ -366,12 +454,12 @@ class ViewController2Game: UIViewController {
         self.car.center.x += 0
         self.view.layoutIfNeeded()
     }
-
+    
     @objc func recognizedLongTap(_ gesture: UILongPressGestureRecognizer){
         switch gesture.state {
         case .began:
-                self.carMoveInButtonLeftActionLinear()
-                car.image = UIImage(named: "evoXLeft")
+            self.carMoveInButtonLeftActionLinear()
+            car.image = UIImage(named: "evoXLeft")
         case .ended, .cancelled, .failed, .changed:
             self.carStop()
             self.car.image = UIImage(named: "evoX")
@@ -380,7 +468,7 @@ class ViewController2Game: UIViewController {
         }
     }
     
-//    MARK: "Right" block of code - right direction
+    //    MARK: "Right" block of code - right direction
     func buttonRightAction(){
         let action = UIAction { _ in
             self.carMoveInButtonRightAction()
@@ -424,7 +512,7 @@ class ViewController2Game: UIViewController {
         }
         timer.fire()
     }
-//    MARK: Timer - dont forget to invalidate()
+    //    MARK: Timer - dont forget to invalidate()
     func timerLabelCounter(){
         var seconds = 0
         let shadow = NSShadow()
@@ -456,25 +544,221 @@ class ViewController2Game: UIViewController {
     }
     
     func pauseSwitcher() {
-        switch pauseController {
-        case 1: xPositionY = imageRoad.frame.origin.y
-        case 2: xPositionY = imageRoad2.frame.origin.y
-        case 3: xPositionY = imageRoad3.frame.origin.y
+        //        switch pauseController {
+        //        case 1: xPositionY = imageRoad.frame.origin.y
+        //        case 2: xPositionY = imageRoad2.frame.origin.y
+        //        case 3: xPositionY = imageRoad3.frame.origin.y
+        //        default: return
+        //        }
+    }
+    
+    //    func pause (caseInt: Int) {
+    //        if caseInt == 1 {
+    //            let x = imageRoad.frame.origin.y
+    //
+    //        } else if caseInt == 2{
+    //            print("2")
+    //
+    //        } else if caseInt == 3{
+    //            print("3")
+    //        }
+    //    }
+    
+//    MARK: Inveroment build - trees
+    func createTrees(array: [String], controller: Int, arrayObjectsFunc: [UIImageView]){
+        var nameOfArray1 = arrayObjects
+        switchController(controller: controller)
+        
+        let m = Int(screenHeight)
+        let y = Int.random(in: 0..<m)
+        let z = Int.random(in: 0..<m)
+        let x = Int.random(in: 0..<array.count)
+        let name = array[x]
+        
+        let container = UIImageView()
+        let containerTwo = UIImageView()
+        let containerThree = UIImageView()
+        
+        let viewOne = UIImageView()
+        let viewTwo = UIImageView()
+        let viewThree = UIImageView()
+        
+        nameOfArray1.append(container)
+        nameOfArray1.append(containerTwo)
+        nameOfArray1.append(containerThree)
+        
+        motionObjectContainer.addSubview(container)
+        motionObjectContainer.addSubview(containerTwo)
+        motionObjectContainer.addSubview(containerThree)
+        
+        //        motionObjectContainer.clipsToBounds = false
+        leftRoadContainer.addSubview(viewOne)
+        leftRoadContainer.addSubview(viewTwo)
+        leftRoadContainer.addSubview(viewThree)
+        
+        nameOfArray1.append(viewOne)
+        nameOfArray1.append(viewTwo)
+        nameOfArray1.append(viewThree)
+        
+        switch controller {
+        case 6:
+            arrayStart += nameOfArray1
+        case 5:
+            arrayStart2 += nameOfArray1
+        case 4:
+            arrayStart3 += nameOfArray1
         default: return
+        }
+        viewOne.image = UIImage(named: name)
+        viewTwo.image = UIImage(named: name)
+        viewThree.image = UIImage(named: name)
+        
+        container.clipsToBounds = false
+        containerTwo.clipsToBounds = false
+        containerThree.clipsToBounds = false
+        
+        container.snp.makeConstraints { make in
+            make.left.equalTo(loadNametoFunction.snp.left)
+            make.bottom.equalTo(loadNametoFunction.snp.top).offset(70)
+            make.height.width.equalTo(leftRoadContainer.snp.width)
+        }
+        
+        containerTwo.snp.makeConstraints { make in
+            make.left.equalTo(loadNametoFunction.snp.left)
+            make.bottom.equalTo(loadNametoFunction.snp.top).inset(y)
+            make.height.width.equalTo(leftRoadContainer.snp.width)
+        }
+        
+        containerThree.snp.makeConstraints { make in
+            make.left.equalTo(loadNametoFunction.snp.left)
+            make.bottom.equalTo(loadNametoFunction.snp.top).inset(z)
+            make.height.width.equalTo(leftRoadContainer.snp.width)
+        }
+        
+        viewOne.snp.makeConstraints { make in
+            make.center.equalTo(container)
+            make.width.height.equalTo(container).multipliedBy(2.5)
+        }
+        
+        viewTwo.snp.makeConstraints { make in
+            make.center.equalTo(containerTwo)
+            make.width.height.equalTo(containerTwo).multipliedBy(3.0)
+        }
+        
+        viewThree.snp.makeConstraints { make in
+            make.center.equalTo(containerThree)
+            make.width.height.equalTo(containerThree).multipliedBy(2.5)
+        }
+        
+        arrayObjects.removeAll()
+        nameOfArray1.removeAll()
+        
+    }
+    
+    func deleteTree(array: [UIImageView]){
+        for i in array {
+            if i.superview != nil {
+                i.removeFromSuperview()
+            }
         }
     }
     
-//    func pause (caseInt: Int) {
-//        if caseInt == 1 {
-//            let x = imageRoad.frame.origin.y
-//            
-//        } else if caseInt == 2{
-//            print("2")
-//            
-//        } else if caseInt == 3{
-//            print("3")
-//        }
-//    }
+    func createTreesRight(array: [String], controller: Int, arrayObjectsFunc: [UIImageView]){
+        switchController(controller: controller)
+        var nameOfArray = arrayObjects
+        
+        let m = Int(screenHeight)
+        let y = Int.random(in: 0..<m)
+        let z = Int.random(in: 0..<m)
+        let x = Int.random(in: 0..<array.count)
+        let name = array[x]
+        
+        let container1 = UIImageView()
+        let container2 = UIImageView()
+        let container3 = UIImageView()
+        
+        nameOfArray.append(container1)
+        nameOfArray.append(container2)
+        nameOfArray.append(container3)
+        
+        let viewFour = UIImageView()
+        let viewFive = UIImageView()
+        let viewSix = UIImageView()
+        
+        motionObjectContainer.addSubview(container1)
+        motionObjectContainer.addSubview(container2)
+        motionObjectContainer.addSubview(container3)
+        
+        //        motionObjectContainer.clipsToBounds = false
+        rightRoadContainer.addSubview(viewFour)
+        rightRoadContainer.addSubview(viewFive)
+        rightRoadContainer.addSubview(viewSix)
+        
+        nameOfArray.append(viewFour)
+        nameOfArray.append(viewFive)
+        nameOfArray.append(viewSix)
+        
+        switch controller {
+        case 6, 1:                       //проверка вторых
+            arrayStart += nameOfArray
+        case 5 ,2:
+            arrayStart2 += nameOfArray
+        case 4, 3:
+            arrayStart3 += nameOfArray
+        default: return
+        }
+        
+        viewFour.image = UIImage(named: name)
+        viewFive.image = UIImage(named: name)
+        viewSix.image = UIImage(named: name)
+        
+        container1.clipsToBounds = false
+        container2.clipsToBounds = false
+        container3.clipsToBounds = false
+        
+        container1.snp.makeConstraints { make in
+            make.right.equalTo(loadNametoFunction.snp.right)
+            make.bottom.equalTo(loadNametoFunction.snp.top).offset(50)
+            make.height.width.equalTo(rightRoadContainer.snp.width)
+        }
+        
+        container2.snp.makeConstraints { make in
+            make.right.equalTo(loadNametoFunction.snp.right)
+            make.bottom.equalTo(loadNametoFunction.snp.top).inset(y)
+            make.height.width.equalTo(rightRoadContainer.snp.width)
+        }
+        
+        container3.snp.makeConstraints { make in
+            make.right.equalTo(loadNametoFunction.snp.right)
+            make.bottom.equalTo(loadNametoFunction.snp.top).inset(z)
+            make.height.width.equalTo(rightRoadContainer.snp.width)
+        }
+        
+        viewFour.snp.makeConstraints { make in
+            make.center.equalTo(container1)
+            make.width.height.equalTo(container1).multipliedBy(2.5)
+        }
+        
+        viewFive.snp.makeConstraints { make in
+            make.center.equalTo(container2)
+            make.width.height.equalTo(container2).multipliedBy(3.0)
+        }
+        
+        viewSix.snp.makeConstraints { make in
+            make.center.equalTo(container3)
+            make.width.height.equalTo(container3).multipliedBy(2.5)
+        }
+        arrayObjects.removeAll()
+        nameOfArray.removeAll()
+    }
     
-    
+    func switchController(controller: Int) {
+        switch controller{
+        case 6: loadNametoFunction = imageRoad
+        case 5: loadNametoFunction = imageRoad2
+        case 4: loadNametoFunction = imageRoad3
+        
+        default: return
+        }
+    }
 }
