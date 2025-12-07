@@ -33,7 +33,7 @@ class ViewController2Game: UIViewController {
     var arrayStart: [UIImageView] = []
     var arrayStart2: [UIImageView] = []
     var arrayStart3: [UIImageView] = []
-    var arrayTrees: [String] = ["tree","tree1","tree2"]
+    var arrayTrees: [String] = ["tree","tree2","tree3"]
     var arrayCars: [String] = ["bigCar", "bigCar1", "bigCar2", "bigCar3", "ferarri", "bmwM1"]
     var arrayCarsR: [String] = ["bigCarR", "bigCarR1", "bigCarR2", "bigCarR3"]
     var arrayObjects: [UIImageView] = []
@@ -237,21 +237,17 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(leftRoadContainer.snp.width)
         }
         pauseController = 6
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        
-        
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
+
         
         pauseController = 5
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-       
-        
-        
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
+
         pauseController = 4
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
         
     }
     
@@ -272,7 +268,7 @@ class ViewController2Game: UIViewController {
         
         pauseController = 1
         roadFrameContainer.bringSubviewToFront(imageRoad)
-    roadFrameContainer.sendSubviewToBack(imageRoad3)
+        roadFrameContainer.sendSubviewToBack(imageRoad3)
         imageRoad.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
             make.height.equalTo(screenHeight*coeficiente)
@@ -289,7 +285,7 @@ class ViewController2Game: UIViewController {
     }
     
     func motion2(){
-        self.view.layoutIfNeeded()
+//        self.view.layoutIfNeeded()
         pauseController = 6
         imageRoad.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad2)
@@ -305,8 +301,9 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad3.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
+        print(arrayStart.count)
         self.motion3()
         
     }
@@ -315,9 +312,7 @@ class ViewController2Game: UIViewController {
         
         pauseController = 2
         roadFrameContainer.bringSubviewToFront(imageRoad2)
-        for i in arrayStart2 {
-            view.bringSubviewToFront(i)
-        }
+      
         imageRoad2.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
             make.height.equalTo(screenHeight*coeficiente)
@@ -334,7 +329,7 @@ class ViewController2Game: UIViewController {
     }
     
     func motion4(){
-        self.view.layoutIfNeeded()
+//        self.view.layoutIfNeeded()
         pauseController = 5
         imageRoad2.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad3)
@@ -351,19 +346,15 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        for i in arrayStart2 {
-            view.sendSubviewToBack(i)
-        }
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
+    
         self.motion5()
     }
     
     func motion5(){
         roadFrameContainer.bringSubviewToFront(imageRoad3)
-        for i in arrayStart3 {
-            view.bringSubviewToFront(i)
-        }
+       
         pauseController = 3
         imageRoad3.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
@@ -381,7 +372,7 @@ class ViewController2Game: UIViewController {
     }
     
     func motion6(){
-        self.view.layoutIfNeeded()
+//        self.view.layoutIfNeeded()
         pauseController = 6
         imageRoad3.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad)
@@ -398,13 +389,11 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad2.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        createTreesRight(array: arrayTrees, controller: pauseController, arrayObjectsFunc: arrayObjects)
-        for i in arrayStart3 {
-            view.sendSubviewToBack(i)
-        }
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
         self.motion()
     }
+    
     // MARK: buttons actions with recognizers
     func buttonStartAction(){
         let action = UIAction{_ in
@@ -565,8 +554,8 @@ class ViewController2Game: UIViewController {
     //    }
     
 //    MARK: Inveroment build - trees
-    func createTrees(array: [String], controller: Int, arrayObjectsFunc: [UIImageView]){
-        var nameOfArray1 = arrayObjects
+    func createTrees(array: [String], controller: Int){
+        var nameOfArray1 = [UIImageView]()
         switchController(controller: controller)
         
         let m = Int(screenHeight)
@@ -600,15 +589,6 @@ class ViewController2Game: UIViewController {
         nameOfArray1.append(viewTwo)
         nameOfArray1.append(viewThree)
         
-        switch controller {
-        case 6:
-            arrayStart += nameOfArray1
-        case 5:
-            arrayStart2 += nameOfArray1
-        case 4:
-            arrayStart3 += nameOfArray1
-        default: return
-        }
         viewOne.image = UIImage(named: name)
         viewTwo.image = UIImage(named: name)
         viewThree.image = UIImage(named: name)
@@ -650,9 +630,17 @@ class ViewController2Game: UIViewController {
             make.width.height.equalTo(containerThree).multipliedBy(2.5)
         }
         
-        arrayObjects.removeAll()
-        nameOfArray1.removeAll()
+        switch controller {                   //проверить работу с массивами
+        case 6:
+            arrayStart += nameOfArray1
+        case 5:
+            arrayStart2 += nameOfArray1
+        case 4:
+            arrayStart3 += nameOfArray1
+        default: return
+        }
         
+        nameOfArray1.removeAll()
     }
     
     func deleteTree(array: [UIImageView]){
@@ -663,9 +651,9 @@ class ViewController2Game: UIViewController {
         }
     }
     
-    func createTreesRight(array: [String], controller: Int, arrayObjectsFunc: [UIImageView]){
+    func createTreesRight(array: [String], controller: Int){
         switchController(controller: controller)
-        var nameOfArray = arrayObjects
+        var nameOfArray = [UIImageView]()
         
         let m = Int(screenHeight)
         let y = Int.random(in: 0..<m)
@@ -697,16 +685,6 @@ class ViewController2Game: UIViewController {
         nameOfArray.append(viewFour)
         nameOfArray.append(viewFive)
         nameOfArray.append(viewSix)
-        
-        switch controller {
-        case 6, 1:                       //проверка вторых
-            arrayStart += nameOfArray
-        case 5 ,2:
-            arrayStart2 += nameOfArray
-        case 4, 3:
-            arrayStart3 += nameOfArray
-        default: return
-        }
         
         viewFour.image = UIImage(named: name)
         viewFive.image = UIImage(named: name)
@@ -748,7 +726,17 @@ class ViewController2Game: UIViewController {
             make.center.equalTo(container3)
             make.width.height.equalTo(container3).multipliedBy(2.5)
         }
-        arrayObjects.removeAll()
+        
+        switch controller {
+        case 6:                       //проверка вторых
+            arrayStart += nameOfArray
+        case 5:
+            arrayStart2 += nameOfArray
+        case 4:
+            arrayStart3 += nameOfArray
+        default: return
+        }
+        
         nameOfArray.removeAll()
     }
     
