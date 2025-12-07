@@ -34,8 +34,10 @@ class ViewController2Game: UIViewController {
     var arrayStart2: [UIImageView] = []
     var arrayStart3: [UIImageView] = []
     var arrayTrees: [String] = ["tree","tree2","tree3"]
-    var arrayCars: [String] = ["bigCar", "bigCar1", "bigCar2", "bigCar3", "ferarri", "bmwM1"]
-    var arrayCarsR: [String] = ["bigCarR", "bigCarR1", "bigCarR2", "bigCarR3"]
+    var arrayCars: [String] = ["ferarri", "bmwM1", "evoX"]
+    var arrayBigCarsRotate: [String] = ["bigCar", "bigCar1", "bigCar2", "bigCar3"]
+    var arrayCarsR: [String] = ["ferarriR", "bmwM1R", "evoXR"]
+    var arayBigCarsRotate: [String] = ["bigCarR", "bigCarR1", "bigCarR2", "bigCarR3"]
     var arrayObjects: [UIImageView] = []
     
     private let backButton: UIButton = {
@@ -139,6 +141,7 @@ class ViewController2Game: UIViewController {
         buttonStartAction()
         mainConstrainsBuildForStartScreen()
         buttonBackAction()
+        carsOnFirstScreenBeforeStart()
     }
     
     func visualMainViewsBuild(){
@@ -286,7 +289,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion2(){
-//        self.view.layoutIfNeeded()
         pauseController = 6
         imageRoad.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad2)
@@ -302,8 +304,6 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad3.snp.top).inset(standartOffsetInset)
         }
-//        createTrees(array: arrayTrees, controller: pauseController)
-//        createTreesRight(array: arrayTrees, controller: pauseController)
         
         self.motion3()
         
@@ -331,7 +331,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion4(){
-//        self.view.layoutIfNeeded()
         pauseController = 5
         imageRoad2.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad3)
@@ -348,8 +347,7 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad.snp.top).inset(standartOffsetInset)
         }
-//        createTrees(array: arrayTrees, controller: pauseController)
-//        createTreesRight(array: arrayTrees, controller: pauseController)
+
     
         self.motion5()
     }
@@ -375,7 +373,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion6(){
-//        self.view.layoutIfNeeded()
         pauseController = 6
         imageRoad3.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad)
@@ -392,8 +389,7 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad2.snp.top).inset(standartOffsetInset)
         }
-//        createTrees(array: arrayTrees, controller: pauseController)
-//        createTreesRight(array: arrayTrees, controller: pauseController)
+
         self.motion()
     }
     
@@ -622,16 +618,19 @@ class ViewController2Game: UIViewController {
             make.center.equalTo(container)
             make.width.height.equalTo(container).multipliedBy(2.5)
         }
+        viewOne.dropShadow(radius: 20)
         
         viewTwo.snp.makeConstraints { make in
             make.center.equalTo(containerTwo)
             make.width.height.equalTo(containerTwo).multipliedBy(3.0)
         }
+        viewTwo.dropShadow(radius: 20)
         
         viewThree.snp.makeConstraints { make in
             make.center.equalTo(containerThree)
             make.width.height.equalTo(containerThree).multipliedBy(2.5)
         }
+        viewThree.dropShadow(radius: 20)
         
         switch controller {                   //проверить работу с массивами
         case 6, 2:
@@ -680,7 +679,6 @@ class ViewController2Game: UIViewController {
         motionObjectContainer.addSubview(container2)
         motionObjectContainer.addSubview(container3)
         
-        //        motionObjectContainer.clipsToBounds = false
         rightRoadContainer.addSubview(viewFour)
         rightRoadContainer.addSubview(viewFive)
         rightRoadContainer.addSubview(viewSix)
@@ -719,16 +717,19 @@ class ViewController2Game: UIViewController {
             make.center.equalTo(container1)
             make.width.height.equalTo(container1).multipliedBy(2.5)
         }
+        viewFour.dropShadow(radius: 20)
         
         viewFive.snp.makeConstraints { make in
             make.center.equalTo(container2)
             make.width.height.equalTo(container2).multipliedBy(3.0)
         }
+        viewFive.dropShadow(radius: 20)
         
         viewSix.snp.makeConstraints { make in
             make.center.equalTo(container3)
             make.width.height.equalTo(container3).multipliedBy(2.5)
         }
+        viewSix.dropShadow(radius: 20)
         
         switch controller {
         case 6, 2:                       //проверка вторых
@@ -756,5 +757,30 @@ class ViewController2Game: UIViewController {
     func globalFuncCreateTrees() {
         createTrees(array: arrayTrees, controller: pauseController)
         createTreesRight(array: arrayTrees, controller: pauseController)
+    }
+//    MARK: Cars - build
+    func carsOnFirstScreenBeforeStart(){
+//        var secondsBeforeStart = 0
+//        let beforeStartGameTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { timer in
+//            secondsBeforeStart+=1
+//        }
+//        var someCar = UIImageView()
+//        var changeCar = Int.random(in: 0..<arrayCarsR.count)
+//        var nameC = arrayCarsR[changeCar]
+//        someCar.image = UIImage(named: nameC)
+//        motionObjectContainer.addSubview(someCar)
+//        someCar.frame = CGRect(x: 55, y: -100, width: carWidhth, height: carHeight)
+//        someCar.dropShadow(radius: 20)
+//        print("work \(nameC)")
+//        
+//        UIView.animate(withDuration: 3) {
+//            someCar.center.y += self.screenHeight+100
+//        } completion: { _ in
+//            someCar.removeFromSuperview()
+//            print("work complete")
+//        }
+
+        
+        
     }
 }
