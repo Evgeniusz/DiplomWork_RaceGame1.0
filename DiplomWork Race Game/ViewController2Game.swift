@@ -280,7 +280,8 @@ class ViewController2Game: UIViewController {
         } completion: { _ in
             self.motion2()
             self.deleteTree(array: self.arrayStart)
-            self.arrayStart.removeAll()
+            self.arrayStart.removeAll()                  //Point
+            self.globalFuncCreateTrees()
         }
     }
     
@@ -301,9 +302,9 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad3.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController)
-        createTreesRight(array: arrayTrees, controller: pauseController)
-        print(arrayStart.count)
+//        createTrees(array: arrayTrees, controller: pauseController)
+//        createTreesRight(array: arrayTrees, controller: pauseController)
+        
         self.motion3()
         
     }
@@ -325,6 +326,7 @@ class ViewController2Game: UIViewController {
             self.motion4()
             self.deleteTree(array: self.arrayStart2)
             self.arrayStart2.removeAll()
+            self.globalFuncCreateTrees()
         }
     }
     
@@ -346,8 +348,8 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController)
-        createTreesRight(array: arrayTrees, controller: pauseController)
+//        createTrees(array: arrayTrees, controller: pauseController)
+//        createTreesRight(array: arrayTrees, controller: pauseController)
     
         self.motion5()
     }
@@ -368,6 +370,7 @@ class ViewController2Game: UIViewController {
             self.motion6()
             self.deleteTree(array: self.arrayStart3)
             self.arrayStart3.removeAll()
+            self.globalFuncCreateTrees()
         }
     }
     
@@ -389,8 +392,8 @@ class ViewController2Game: UIViewController {
             make.width.equalTo(roadFrameContainer)
             make.bottom.equalTo(imageRoad2.snp.top).inset(standartOffsetInset)
         }
-        createTrees(array: arrayTrees, controller: pauseController)
-        createTreesRight(array: arrayTrees, controller: pauseController)
+//        createTrees(array: arrayTrees, controller: pauseController)
+//        createTreesRight(array: arrayTrees, controller: pauseController)
         self.motion()
     }
     
@@ -631,11 +634,11 @@ class ViewController2Game: UIViewController {
         }
         
         switch controller {                   //проверить работу с массивами
-        case 6:
+        case 6, 2:
             arrayStart += nameOfArray1
-        case 5:
+        case 5, 3:
             arrayStart2 += nameOfArray1
-        case 4:
+        case 4, 1:
             arrayStart3 += nameOfArray1
         default: return
         }
@@ -728,11 +731,11 @@ class ViewController2Game: UIViewController {
         }
         
         switch controller {
-        case 6:                       //проверка вторых
+        case 6, 2:                       //проверка вторых
             arrayStart += nameOfArray
-        case 5:
+        case 5, 3:
             arrayStart2 += nameOfArray
-        case 4:
+        case 4, 1:
             arrayStart3 += nameOfArray
         default: return
         }
@@ -742,11 +745,16 @@ class ViewController2Game: UIViewController {
     
     func switchController(controller: Int) {
         switch controller{
-        case 6: loadNametoFunction = imageRoad
-        case 5: loadNametoFunction = imageRoad2
-        case 4: loadNametoFunction = imageRoad3
+        case 6, 2: loadNametoFunction = imageRoad
+        case 5, 3: loadNametoFunction = imageRoad2
+        case 4, 1: loadNametoFunction = imageRoad3
         
         default: return
         }
+    }
+    
+    func globalFuncCreateTrees() {
+        createTrees(array: arrayTrees, controller: pauseController)
+        createTreesRight(array: arrayTrees, controller: pauseController)
     }
 }
