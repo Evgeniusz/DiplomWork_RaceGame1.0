@@ -15,10 +15,10 @@ extension UIView {
     func dropShadow(radius: CGFloat){
         layer.masksToBounds = false
         layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOffset = CGSize(width: 7, height: 8)
-        layer.shadowOpacity = 0.5
-        layer.shadowRadius = 20
-        layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: radius).cgPath
+        layer.shadowOffset = CGSize(width: 5, height: 5)
+        layer.shadowOpacity = 0.3
+        layer.shadowRadius = radius
+        layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: radius*2).cgPath
         layer.shouldRasterize = true
     }
 }
