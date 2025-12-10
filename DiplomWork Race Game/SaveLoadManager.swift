@@ -1,0 +1,24 @@
+//
+//  SaveLoadManager.swift
+//  DiplomWork Race Game
+//
+//  Created by Apple on 10.12.25.
+//
+
+import Foundation
+
+enum Keys: String {
+    case text
+}
+
+final class SaveLoadManager {
+    private let defaults = UserDefaults.standard
+    
+    func save (_ text: String) {
+        defaults.set(text, forKey: Keys.text.rawValue)
+    }
+    
+    func load (for keys: Keys) -> String? {
+        return defaults.string(forKey: keys.rawValue)
+    }
+}

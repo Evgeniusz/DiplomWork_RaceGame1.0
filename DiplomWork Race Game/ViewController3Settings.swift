@@ -9,10 +9,14 @@ import SnapKit
 import Foundation
 
 class ViewController3Settings: UIViewController{
+    
+    let saver = SaveLoadManager()
     var standartHeightToLabelsButtons: CGFloat = 50
     var standartOffsetBetweenObjexts: CFloat = 30
     let standartOffsetLeftRight: CGFloat = 16
     var standartHeightToObjects: CGFloat = 150
+    var counterCars = 1
+    var counterBarriers = 1
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -80,7 +84,7 @@ class ViewController3Settings: UIViewController{
     
     private let frameToCars: UIView = {
         let frame = UIView()
-        frame.backgroundColor = .white.withAlphaComponent(0.7)
+        frame.clipsToBounds = true
         return frame
     }()
     
@@ -116,7 +120,12 @@ class ViewController3Settings: UIViewController{
     
     private let viewCar: UIImageView = {
         let image = UIImageView()
-        image.backgroundColor = .red
+        image.clipsToBounds = true
+        return image
+    }()
+    
+    private let chooseImageCar: UIImageView = {
+        let image = UIImageView()
         return image
     }()
     
@@ -126,10 +135,20 @@ class ViewController3Settings: UIViewController{
         return image
     }()
     
+    private let viewToNameCarsUnderPhoto: UIImageView = {
+        let view = UIImageView()
+        view.alpha = 0.3
+        return view
+    }()
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         start()
         buttonSettingsAction()
+        buttonLeftActionCars()
+        buttonRightActionCars()
+        loadInformation()
     }
     
     override func viewDidLayoutSubviews() {
@@ -147,14 +166,31 @@ class ViewController3Settings: UIViewController{
     }
     
     func buttonSettingsFuncCode(){
+        self.saveInformation()
         navigationController?.popViewController(animated: true)
     }
     
+    func buttonLeftActionCars(){
+        let action = UIAction(){_ in
+            self.counterCars-=1
+            self.switcher()
+        }
+        buttonLeftCar.addAction(action, for: .touchUpInside)
+    }
+    
+    func buttonRightActionCars(){
+        let action = UIAction(){_ in
+            self.counterCars+=1
+            self.switcher()
+        }
+        buttonRightCar.addAction(action, for: .touchUpInside)
+    }
     
     func start() {
         self.addAllSubviews()
         self.addAllConstraints()
-        
+        self.addImages()
+        buttonLeftCar.isEnabled = false
     }
     
     //MARK: Subviews adding
@@ -175,6 +211,8 @@ class ViewController3Settings: UIViewController{
         view.addSubview(buttonRightBarrier)
         view.addSubview(viewCar)
         view.addSubview(viewBorder)
+        frameToCars.addSubview(viewToNameCarsUnderPhoto)
+        viewCar.addSubview(chooseImageCar)
     }
     
     //MARK: Constraints adding
@@ -188,7 +226,6 @@ class ViewController3Settings: UIViewController{
             make.left.equalToSuperview().offset(standartOffsetLeftRight)
             make.height.equalTo(standartHeightToLabelsButtons)
         }
-        playerImageCircle.image = UIImage(named: "playerDefault")
         
         playerImageCircle.snp.makeConstraints { make in
             make.left.equalTo(buttonSettingsBack)
@@ -275,6 +312,110 @@ class ViewController3Settings: UIViewController{
             make.top.equalTo(frameToBarriers).offset(standartOffsetLeftRight)
             make.bottom.equalTo(frameToBarriers).inset(standartOffsetLeftRight)
             make.width.equalTo(viewBorder.snp.height)
+        }
+        
+        chooseImageCar.snp.makeConstraints { make in
+            make.left.equalTo(viewCar.snp.left)
+            make.height.equalTo(viewCar)
+            make.width.equalTo(viewCar.snp.height).multipliedBy(3)
+        }
+        
+        viewToNameCarsUnderPhoto.snp.makeConstraints { make in
+            make.height.equalTo(frameToCars.snp.width).multipliedBy(1)
+            make.width.equalTo(viewToNameCarsUnderPhoto.snp.height).multipliedBy(3)
+            make.left.equalTo(frameToCars.snp.left)
+            make.centerY.equalTo(frameToCars.snp.centerY)
+        }
+        
+    }
+    
+    //MARK: Add Images
+    func addImages(){
+        playerImageCircle.image = UIImage(named: "playerDefault")
+        chooseImageCar.image = UIImage(named: "choose")
+        viewToNameCarsUnderPhoto.image = UIImage(named: "carBack")
+        
+    }
+    
+    func switcher(){
+        switch counterCars{
+        case 1: buttonLeftCar.isEnabled = false
+            self.motionPictureCar()
+        case 2: buttonRightCar.isEnabled = true
+                buttonLeftCar.isEnabled = true
+            self.motionPictureCar()
+        case 3: buttonRightCar.isEnabled = false
+            self.motionPictureCar()
+        default: break
+        }
+    }
+    
+    func motionPictureCar(){
+        if counterCars == 1 {
+            chooseImageCar.snp.remakeConstraints { make in
+                make.left.equalTo(viewCar.snp.left)
+                make.height.equalTo(viewCar)
+                make.width.equalTo(viewCar.snp.height).multipliedBy(3)
+            }
+            
+            viewToNameCarsUnderPhoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToCars.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNameCarsUnderPhoto.snp.height).multipliedBy(3)
+                make.left.equalTo(frameToCars.snp.left)
+                make.centerY.equalTo(frameToCars.snp.centerY)
+            }
+            
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+        } else if counterCars == 2{
+            chooseImageCar.snp.remakeConstraints { make in
+                make.center.equalTo(viewCar.snp.center)
+                make.height.equalTo(viewCar)
+                make.width.equalTo(viewCar.snp.height).multipliedBy(3)
+            }
+            
+            viewToNameCarsUnderPhoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToCars.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNameCarsUnderPhoto.snp.height).multipliedBy(3)
+                make.centerX.equalTo(frameToCars.snp.centerX)
+                make.centerY.equalTo(frameToCars.snp.centerY)
+            }
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+            
+        } else if counterCars == 3{
+            chooseImageCar.snp.remakeConstraints { make in
+                make.right.equalTo(viewCar.snp.right)
+                make.height.equalTo(viewCar)
+                make.width.equalTo(viewCar.snp.height).multipliedBy(3)
+            }
+            
+            viewToNameCarsUnderPhoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToCars.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNameCarsUnderPhoto.snp.height).multipliedBy(3)
+                make.right.equalTo(frameToCars.snp.right)
+                make.centerY.equalTo(frameToCars.snp.centerY)
+            }
+            
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+        }
+    }
+    
+    func saveInformation(){
+        if let text = textField.text {
+            saver.save(text)
+        }
+    }
+    
+    func loadInformation(){
+        if let text = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
+            textField.text = text
+        } else {
+            textField.placeholder = "Player"
         }
     }
 }
