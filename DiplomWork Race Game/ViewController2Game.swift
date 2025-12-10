@@ -22,7 +22,7 @@ class ViewController2Game: UIViewController {
     var carCurrentRightOffset: CGFloat = 0
     var speedDurationForAnimation = 3.0                      //speed changing (programm)
     var recognizer = UIGestureRecognizer()
-    var longTap = UILongPressGestureRecognizer()
+    var longTapRecognizer = UILongPressGestureRecognizer()
     var timer = Timer()
     var xCarMotionLR: CGFloat = 20                           //long cornering change
     var standartAnimationDuration: Double = 0.3
@@ -223,12 +223,12 @@ class ViewController2Game: UIViewController {
             make.height.equalTo(screenHeight*coeficienteOfRoadLenght)
         }
         
-        carCurrentLeftOffset = startCarOffsetInset // проба перемещений через констрейнтс из за лэйаут бага
-        carCurrentRightOffset = startCarOffsetInset
+        carCurrentLeftOffset = startCarOffsetInset+40 // проба перемещений через констрейнтс из за лэйаут бага
+        carCurrentRightOffset = startCarOffsetInset+60
         
         car.snp.makeConstraints { make in
-            make.left.equalTo(motionObjectContainer).offset(carCurrentLeftOffset+50)
-            make.right.equalTo(motionObjectContainer).inset(carCurrentRightOffset-50)
+            make.left.equalTo(motionObjectContainer).offset(carCurrentLeftOffset)
+            make.right.equalTo(motionObjectContainer).inset(carCurrentRightOffset)
             make.bottom.equalTo(roadFrameContainer).inset(75)
             make.width.equalTo(carWidhth)
             make.height.equalTo(carHeight)
@@ -470,9 +470,9 @@ class ViewController2Game: UIViewController {
             self.carMoveInButtonLeftAction()
         }
         buttonLeft.addAction(action, for: .touchUpInside)
-        longTap = UILongPressGestureRecognizer(target: self, action: #selector(recognizedLongTap))
-        longTap.minimumPressDuration = 0.5
-        buttonLeft.addGestureRecognizer(longTap)
+        longTapRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(recognizedLongTap))
+        longTapRecognizer.minimumPressDuration = 0.5
+        buttonLeft.addGestureRecognizer(longTapRecognizer)
     }
     
     func carMoveInButtonLeftAction(){

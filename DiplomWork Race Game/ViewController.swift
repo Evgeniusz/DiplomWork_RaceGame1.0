@@ -79,19 +79,19 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
     }
     
-    override func viewDidAppear(_ animated: Bool) {
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
         buttonStartGame.gradient()
         buttonRecords.gradient()
         buttonSettings.gradient()
-//        self.gradientMove()
-
-            }
+    }
     
     func firstStart(){
         addSubViewsAll()
         subViewsConfiguration()
         atributesForLabel()
         self.actionStart()
+        self.goToSettingsAction()
                 
     }
     
@@ -100,6 +100,13 @@ class ViewController: UIViewController {
             self.gamePage()
         }
         buttonStartGame.addAction(action, for: .touchUpInside)
+    }
+    
+    private func goToSettingsAction() {
+        let action = UIAction {_ in
+            self.settingsPage()
+        }
+        buttonSettings.addAction(action, for: .touchUpInside)
     }
     
     fileprivate func addSubViewsAll() {
@@ -191,6 +198,11 @@ class ViewController: UIViewController {
             let controller = ViewController2Game()
             navigationController?.pushViewController(controller, animated: true)
         }
+    
+    func settingsPage(){
+        let controllerSettings = ViewController3Settings()
+        navigationController?.pushViewController(controllerSettings, animated: true)
+    }
     
     func gradientMove(){
         var arrayButtons: [UIButton] = [buttonStartGame, buttonSettings, buttonRecords]
