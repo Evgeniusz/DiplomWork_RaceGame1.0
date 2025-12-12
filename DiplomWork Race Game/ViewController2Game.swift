@@ -47,7 +47,8 @@ class ViewController2Game: UIViewController {
     var shadowsForTreesRadius: CGFloat = 20
     var shadowsForCarsAndOth: CGFloat = 10
     var durationForSpeedMotionForRotateCars: Double = 3
-    
+    var gameParametr = Parameter(name: "", car: 0, border: 0)
+    let saver = SaveLoadManager()
     //MARK: buttons and views autlets
     
     private let backButton: UIButton = {
@@ -136,6 +137,7 @@ class ViewController2Game: UIViewController {
         driveButtonsVision()
         buttonLeftAction()
         buttonRightAction()
+        loadData()
     }
     
     override var prefersStatusBarHidden: Bool {
@@ -893,7 +895,6 @@ class ViewController2Game: UIViewController {
                 make.width.equalTo(10)
                 make.height.equalTo(screenHeight/2)
             }
-            print("WORK")
             switch controller {
             case 6, 2:
                 arrayObjectsOnRoad += nameOfArray
@@ -915,7 +916,6 @@ class ViewController2Game: UIViewController {
         var timeInterval = Double.random(in: 2...6)
         let beforeStartGameTimer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) { timer in
             secondsBeforeStart+=1
-            print(timeInterval)
             if secondsBeforeStart % 2 == 0 {
                 
                 var changeCar = Int.random(in: 0..<self.arrayCarsR.count)
@@ -944,7 +944,6 @@ class ViewController2Game: UIViewController {
         var someCar = UIImageView()
         let beforeStartGameTimer2 = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) { timer in
             secondsBeforeStart2 += 1
-            print(timeInterval)
             if secondsBeforeStart2 % 2 == 1 {
                 
                 var changeCar = Int.random(in: 0..<self.arrayCarsR.count)
@@ -963,5 +962,18 @@ class ViewController2Game: UIViewController {
         }
         beforeStartGameTimer2.fire()
         
+    }
+    
+    func loadData(){
+        guard let data = saver.loadDefaults() else { return }
+            gameParametr = Parameter(name: data.name, car: data.car, border: data.border)
+        
+        if data.car == 3 {
+            car.image = UIImage(named: "evoX")
+        } else if data.car == 2 {
+            car.image = UIImage(named: "bmwM1")
+        } else if data.car == 1 {
+            car.image = UIImage(named: "ferarri")
+        }
     }
 }

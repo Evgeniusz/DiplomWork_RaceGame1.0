@@ -17,6 +17,8 @@ class ViewController3Settings: UIViewController{
     var standartHeightToObjects: CGFloat = 150
     var counterCars = 1
     var counterBarriers = 1
+    var name = String()
+    var gameSettings = Parameter(name: "", car: 0, border: 0)
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -90,7 +92,7 @@ class ViewController3Settings: UIViewController{
     
     private let frameToBarriers: UIView = {
         let frame = UIView()
-        frame.backgroundColor = .white.withAlphaComponent(0.7)
+        frame.clipsToBounds = true
         return frame
     }()
     
@@ -131,14 +133,25 @@ class ViewController3Settings: UIViewController{
     
     private let viewBorder: UIImageView = {
         let image = UIImageView()
-        image.backgroundColor = .blue
+        image.clipsToBounds = true
+        return image
+    }()
+    
+    private let chooseImageBorder: UIImageView = {
+        let image = UIImageView()
         return image
     }()
     
     private let viewToNameCarsUnderPhoto: UIImageView = {
         let view = UIImageView()
-        view.alpha = 0.3
+        view.alpha = 0.5
         return view
+    }()
+    
+    private let viewToNabeBarriersUnderFoto: UIImageView = {
+        let image = UIImageView()
+        image.alpha = 0.5
+        return image
     }()
     
     
@@ -148,7 +161,13 @@ class ViewController3Settings: UIViewController{
         buttonSettingsAction()
         buttonLeftActionCars()
         buttonRightActionCars()
+        buttonLeftActionBarriers()
+        buttonRightActionBarriers()
         loadInformation()
+        print(gameSettings.border, gameSettings.car)
+        switcher()
+        motionPictureCar()
+        motionPictureBarrier()
     }
     
     override func viewDidLayoutSubviews() {
@@ -166,7 +185,7 @@ class ViewController3Settings: UIViewController{
     }
     
     func buttonSettingsFuncCode(){
-        self.saveInformation()
+        self.saveInformation(gameSettings)
         navigationController?.popViewController(animated: true)
     }
     
@@ -174,6 +193,7 @@ class ViewController3Settings: UIViewController{
         let action = UIAction(){_ in
             self.counterCars-=1
             self.switcher()
+            print(self.counterCars)
         }
         buttonLeftCar.addAction(action, for: .touchUpInside)
     }
@@ -182,15 +202,36 @@ class ViewController3Settings: UIViewController{
         let action = UIAction(){_ in
             self.counterCars+=1
             self.switcher()
+            print(self.counterCars)
         }
         buttonRightCar.addAction(action, for: .touchUpInside)
     }
+    
+    func buttonLeftActionBarriers(){
+        let action = UIAction{_ in
+            self.counterBarriers -= 1
+            self.switcher()
+            print(self.counterBarriers)
+        }
+        buttonLeftBarrier.addAction(action, for: .touchUpInside)
+    }
+    
+    func buttonRightActionBarriers(){
+        let action = UIAction{_ in
+            self.counterBarriers += 1
+            self.switcher()
+            print(self.counterBarriers)
+        }
+        buttonRightBarrier.addAction(action, for: .touchUpInside)
+    }
+    
     
     func start() {
         self.addAllSubviews()
         self.addAllConstraints()
         self.addImages()
         buttonLeftCar.isEnabled = false
+        buttonLeftBarrier.isEnabled = false
     }
     
     //MARK: Subviews adding
@@ -213,11 +254,13 @@ class ViewController3Settings: UIViewController{
         view.addSubview(viewBorder)
         frameToCars.addSubview(viewToNameCarsUnderPhoto)
         viewCar.addSubview(chooseImageCar)
+        frameToBarriers.addSubview(viewToNabeBarriersUnderFoto)
+        viewBorder.addSubview(chooseImageBorder)
     }
     
     //MARK: Constraints adding
     func addAllConstraints(){
-        imageBackground.image = UIImage(named: "settings")
+        
         imageBackground.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
@@ -327,25 +370,54 @@ class ViewController3Settings: UIViewController{
             make.centerY.equalTo(frameToCars.snp.centerY)
         }
         
+        chooseImageBorder.snp.makeConstraints { make in
+            make.left.equalTo(viewBorder.snp.left)
+            make.height.equalTo(viewBorder)
+            make.width.equalTo(viewBorder.snp.height).multipliedBy(3)
+        }
+        
+        viewToNabeBarriersUnderFoto.snp.makeConstraints { make in
+            make.height.equalTo(frameToBarriers.snp.width).multipliedBy(1)
+            make.width.equalTo(viewToNabeBarriersUnderFoto.snp.height).multipliedBy(3)
+            make.left.equalTo(frameToBarriers.snp.left)
+            make.centerY.equalTo(frameToBarriers.snp.centerY)
+        }
+        
     }
     
     //MARK: Add Images
     func addImages(){
+        imageBackground.image = UIImage(named: "settings")
         playerImageCircle.image = UIImage(named: "playerDefault")
-        chooseImageCar.image = UIImage(named: "choose")
-        viewToNameCarsUnderPhoto.image = UIImage(named: "carBack")
-        
+        chooseImageCar.image = UIImage(named: "carBack")
+        viewToNameCarsUnderPhoto.image = UIImage(named: "choose")
+        viewToNabeBarriersUnderFoto.image = UIImage(named: "barriersBack1")
+        chooseImageBorder.image = UIImage(named: "barriersBack")
     }
+    //MARK: Cars and barriers choose func
     
     func switcher(){
         switch counterCars{
         case 1: buttonLeftCar.isEnabled = false
-            self.motionPictureCar()
+                self.motionPictureCar()
         case 2: buttonRightCar.isEnabled = true
                 buttonLeftCar.isEnabled = true
-            self.motionPictureCar()
+                self.motionPictureCar()
         case 3: buttonRightCar.isEnabled = false
-            self.motionPictureCar()
+                buttonLeftCar.isEnabled = true
+                self.motionPictureCar()
+        default: break
+        }
+        
+        switch counterBarriers {
+        case 1: buttonLeftBarrier.isEnabled = false
+                self.motionPictureBarrier()
+        case 2: buttonRightBarrier.isEnabled = true
+                buttonLeftBarrier.isEnabled = true
+                self.motionPictureBarrier()
+        case 3: buttonRightBarrier.isEnabled = false
+                buttonLeftBarrier.isEnabled = true
+                self.motionPictureBarrier()
         default: break
         }
     }
@@ -381,6 +453,7 @@ class ViewController3Settings: UIViewController{
                 make.centerX.equalTo(frameToCars.snp.centerX)
                 make.centerY.equalTo(frameToCars.snp.centerY)
             }
+            
             UIView.animate(withDuration: 0.3) {
                 self.view.layoutIfNeeded()
             }
@@ -405,17 +478,87 @@ class ViewController3Settings: UIViewController{
         }
     }
     
-    func saveInformation(){
+    func motionPictureBarrier(){
+        if counterBarriers == 1 {
+            chooseImageBorder.snp.remakeConstraints { make in
+                make.left.equalTo(viewBorder.snp.left)
+                make.height.equalTo(viewBorder)
+                make.width.equalTo(viewBorder.snp.height).multipliedBy(3)
+            }
+            
+            viewToNabeBarriersUnderFoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToBarriers.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNabeBarriersUnderFoto.snp.height).multipliedBy(3)
+                make.left.equalTo(frameToBarriers.snp.left)
+                make.centerY.equalTo(frameToBarriers.snp.centerY)
+            }
+            
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+        } else if counterBarriers == 2{
+            chooseImageBorder.snp.remakeConstraints { make in
+                make.center.equalTo(viewBorder.snp.center)
+                make.height.equalTo(viewBorder)
+                make.width.equalTo(viewBorder.snp.height).multipliedBy(3)
+            }
+            
+            viewToNabeBarriersUnderFoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToBarriers.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNabeBarriersUnderFoto.snp.height).multipliedBy(3)
+                make.centerX.equalTo(frameToBarriers.snp.centerX)
+                make.centerY.equalTo(frameToBarriers.snp.centerY)
+            }
+            
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+            
+        } else if counterBarriers == 3{
+            chooseImageBorder.snp.remakeConstraints { make in
+                make.right.equalTo(viewBorder.snp.right)
+                make.height.equalTo(viewBorder)
+                make.width.equalTo(viewBorder.snp.height).multipliedBy(3)
+            }
+            
+            viewToNabeBarriersUnderFoto.snp.remakeConstraints { make in
+                make.height.equalTo(frameToBarriers.snp.width).multipliedBy(1)
+                make.width.equalTo(viewToNabeBarriersUnderFoto.snp.height).multipliedBy(3)
+                make.right.equalTo(frameToBarriers.snp.right)
+                make.centerY.equalTo(frameToBarriers.snp.centerY)
+            }
+            
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+        }
+    }
+    // MARK: Saver
+    func saveInformation(_ parameter: Parameter){
         if let text = textField.text {
-            saver.save(text)
+//            saver.save(text)
+//            if let someName = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
+//                name = someName
+//            }
+            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers)
+//            UserDefaults.standard.set(encodable: parameter, for: Keys.parameters.rawValue)
+            saver.saveDefaults(gameSettings)
+            print(gameSettings.car, gameSettings.border)
         }
     }
     
     func loadInformation(){
-        if let text = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
-            textField.text = text
-        } else {
-            textField.placeholder = "Player"
+//        if let text = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
+//            textField.text = text
+//        } else {
+//            textField.placeholder = "Player"
+//        }
+        guard let parametrsLoad = saver.loadDefaults() else {
+            return
         }
+        textField.text = parametrsLoad.name
+        gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border)
+        counterCars = gameSettings.car
+        counterBarriers = gameSettings.border
     }
 }

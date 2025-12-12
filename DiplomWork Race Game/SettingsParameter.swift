@@ -1,0 +1,23 @@
+//
+//  SettingsParameter.swift
+//  DiplomWork Race Game
+//
+//  Created by Apple on 11.12.25.
+//
+
+import UIKit
+
+
+final class Parameter: Codable {
+    var name: String
+    var car: Int
+    var border: Int
+    
+    init(name: String, car: Int, border: Int) {
+        self.name = name
+        self.car = car
+        self.border = border
+    }
+    
+}
+
