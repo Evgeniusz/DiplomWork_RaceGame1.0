@@ -47,8 +47,12 @@ class ViewController2Game: UIViewController {
     var shadowsForTreesRadius: CGFloat = 20
     var shadowsForCarsAndOth: CGFloat = 10
     var durationForSpeedMotionForRotateCars: Double = 3
-    var gameParametr = Parameter(name: "", car: 0, border: 0)
+    var gameParametr = Parameter(name: "", car: 0, border: 0, timer: 0)
     let saver = SaveLoadManager()
+    var nameCarBySwitch = String()
+    var resultPoints = Int()
+    var seconds = 0
+    
     //MARK: buttons and views autlets
     
     private let backButton: UIButton = {
@@ -478,7 +482,7 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonLeftAction(){
-        car.image = UIImage(named: "evoXLeft")
+        car.image = UIImage(named: "\(nameCarBySwitch)Left")
             carCurrentLeftOffset -= 5
             carCurrentRightOffset += 5
         car.snp.remakeConstraints { make in
@@ -494,7 +498,7 @@ class ViewController2Game: UIViewController {
             self.view.layoutIfNeeded()
             
         } completion: { _ in
-            self.car.image = UIImage(named: "evoX")
+            self.car.image = UIImage(named: "\(self.nameCarBySwitch)")
         }
         self.view.layoutIfNeeded()
     }
@@ -533,10 +537,10 @@ class ViewController2Game: UIViewController {
         switch gesture.state {
         case .began:
             self.carMoveInButtonLeftActionLinear()
-            car.image = UIImage(named: "evoXLeft")
+            car.image = UIImage(named: "\(nameCarBySwitch)Left")
         case .ended, .cancelled, .failed, .changed:
             self.carStop()
-            self.car.image = UIImage(named: "evoX")
+            self.car.image = UIImage(named: "\(nameCarBySwitch)")
         default:
             break
         }
@@ -554,23 +558,23 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonRightAction(){
-        car.image = UIImage(named: "evoXRight")
+        car.image = UIImage(named: "\(nameCarBySwitch)Right")
         UIView.animate(withDuration: standartAnimationDuration) {
 //            self.car.center.x += 5
             self.car.transform = self.car.transform.translatedBy(x: +5, y: 0)
         } completion: { _ in
-            self.car.image = UIImage(named: "evoX")
+            self.car.image = UIImage(named: "\(self.nameCarBySwitch)")
         }
     }
-    
+                          
     @objc func recognizerLongTapRight(_ recognizer: UILongPressGestureRecognizer){
         switch recognizer.state {
         case .possible, .began :
             self.carMoveInButtonRightActionLinear()
-            self.car.image = UIImage(named: "evoXRight")
+            self.car.image = UIImage(named: "\(nameCarBySwitch)Right")
         case .changed, .ended, .cancelled, .failed:
             self.carStop()
-            self.car.image = UIImage(named: "evoX")
+            self.car.image = UIImage(named: "\(nameCarBySwitch)")
         default:
             break
         }
@@ -590,7 +594,7 @@ class ViewController2Game: UIViewController {
     }
     //    MARK: Timer - dont forget to invalidate()
     func timerLabelCounter(){
-        var seconds = 0
+        seconds = 0
         let shadow = NSShadow()
         shadow.shadowOffset = CGSize(width: 5, height: 5)
         shadow.shadowColor = UIColor.black
@@ -604,16 +608,19 @@ class ViewController2Game: UIViewController {
         timerLabel.attributedText = atributedString
         
         let timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { timer in
-            seconds += 1
-            self.timerLabel.text = "\(seconds)"
+            self.seconds += 1
+            self.timerLabel.text = "\(self.seconds)"
         }
         timer.fire()
         view.layoutIfNeeded()
     }
-    
+    //MARK: Work with closure
     func buttonBackAction(){
         let action = UIAction {_ in
-            self.alertBackPause("Pause", "Wait for you")
+            self.alertBackPause("Pause", "Wait for you", quitActionHandler:  {
+                self.saveData()
+                self.navigationController?.popViewController(animated: true)
+            })
             self.pauseSwitcher()
         }
         backButton.addAction(action, for: .touchUpInside)
@@ -963,17 +970,29 @@ class ViewController2Game: UIViewController {
         beforeStartGameTimer2.fire()
         
     }
-    
+//    MARK: LOAD data function 
     func loadData(){
         guard let data = saver.loadDefaults() else { return }
-            gameParametr = Parameter(name: data.name, car: data.car, border: data.border)
+        gameParametr = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer)
         
         if data.car == 3 {
             car.image = UIImage(named: "evoX")
+            nameCarBySwitch = arrayCarsImagesNames[2]
         } else if data.car == 2 {
             car.image = UIImage(named: "bmwM1")
+            nameCarBySwitch = arrayCarsImagesNames[1]
         } else if data.car == 1 {
             car.image = UIImage(named: "ferarri")
+            nameCarBySwitch = arrayCarsImagesNames[0]
+        } else {
+            car.image = UIImage(named: "evoX")
+            data.car = 3
         }
+    }
+    
+    func saveData(){
+        gameParametr.timer = seconds
+        print("look timer is \(gameParametr.timer)")
+        saver.saveDefaults(gameParametr)
     }
 }

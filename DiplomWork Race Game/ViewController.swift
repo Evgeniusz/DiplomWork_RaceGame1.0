@@ -74,8 +74,6 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.firstStart()
-        
-
         // Do any additional setup after loading the view.
     }
     
@@ -90,23 +88,31 @@ class ViewController: UIViewController {
         addSubViewsAll()
         subViewsConfiguration()
         atributesForLabel()
-        self.actionStart()
-        self.goToSettingsAction()
+        self.goToStartGameAction()
+        self.goToSettingsPageAction()
+        self.goToReccordsPageAction()
                 
     }
-    
-    private func actionStart () {
+    // MARK: Actions to buttons
+    private func goToStartGameAction () {
         let action = UIAction { _ in
             self.gamePage()
         }
         buttonStartGame.addAction(action, for: .touchUpInside)
     }
     
-    private func goToSettingsAction() {
+    private func goToSettingsPageAction() {
         let action = UIAction {_ in
             self.settingsPage()
         }
         buttonSettings.addAction(action, for: .touchUpInside)
+    }
+    
+    private func goToReccordsPageAction(){
+        let action = UIAction { _ in
+            self.recordsPage()
+        }
+        buttonRecords.addAction(action, for: .touchUpInside)
     }
     
     fileprivate func addSubViewsAll() {
@@ -193,15 +199,20 @@ class ViewController: UIViewController {
         
         labelGoToAction.attributedText = stringToLable
     }
-        
-        func gamePage(){
-            let controller = ViewController2Game()
-            navigationController?.pushViewController(controller, animated: true)
+        //MARK: navigation func
+    func gamePage(){
+        let controller = ViewController2Game()
+        navigationController?.pushViewController(controller, animated: true)
         }
     
     func settingsPage(){
         let controllerSettings = ViewController3Settings()
         navigationController?.pushViewController(controllerSettings, animated: true)
+    }
+    
+    func recordsPage() {
+        let controller = ViewController4Records()
+        navigationController?.pushViewController(controller, animated: true)
     }
     
     func gradientMove(){

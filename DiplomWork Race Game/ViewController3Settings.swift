@@ -18,7 +18,8 @@ class ViewController3Settings: UIViewController{
     var counterCars = 1
     var counterBarriers = 1
     var name = String()
-    var gameSettings = Parameter(name: "", car: 0, border: 0)
+    var gameSettings = Parameter(name: "", car: 0, border: 0, timer: 0)
+    var seconds: Int = 0
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -540,7 +541,7 @@ class ViewController3Settings: UIViewController{
 //            if let someName = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
 //                name = someName
 //            }
-            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers)
+            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds)
 //            UserDefaults.standard.set(encodable: parameter, for: Keys.parameters.rawValue)
             saver.saveDefaults(gameSettings)
             print(gameSettings.car, gameSettings.border)
@@ -557,7 +558,7 @@ class ViewController3Settings: UIViewController{
             return
         }
         textField.text = parametrsLoad.name
-        gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border)
+        gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border, timer: parametrsLoad.timer)
         counterCars = gameSettings.car
         counterBarriers = gameSettings.border
     }
