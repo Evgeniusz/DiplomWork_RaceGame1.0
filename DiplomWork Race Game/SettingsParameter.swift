@@ -23,3 +23,12 @@ final class Parameter: Codable {
     
 }
 
+
+//final class ArraySave: Codable {
+//    var array: [Parameter]
+//    
+//    init(array: [Parameter]) {
+//        self.array = array
+//    }
+//}
+

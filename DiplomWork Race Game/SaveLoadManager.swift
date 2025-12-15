@@ -16,6 +16,8 @@ enum Keys: String {
     case parameters
     case photoName
     case result
+    case arrayParameters
+    case currentPlayResultSwitch
 }
 
 final class SaveLoadManager {
@@ -60,7 +62,7 @@ final class SaveLoadManager {
         
         return UIImage(contentsOfFile: fileURL.path)
     }
-    
+    //MARK: Save photo name
     func savePhotoName(_ name: String){
         defaults.set(name, forKey: Keys.photoName.rawValue)
     }
@@ -68,5 +70,25 @@ final class SaveLoadManager {
     func loadPhotoName(for keys: Keys) -> String?{
         return defaults.string(forKey: keys.rawValue)
     }
+    //MARK: я хуй знает, но если заработает, ебать я фартовый)))
+    func saveArrayTry(_ parameters: [Parameter]){
+        UserDefaults.standard.set(encodable: parameters, for: Keys.arrayParameters.rawValue)
+    }
+    
+    func loadArrayTry()-> [Parameter]?{
+        UserDefaults.standard.get(decodableType: [Parameter].self, for: Keys.arrayParameters.rawValue)
+    }
+    
+    //MARK: save for Results ana Game func
+    
+    func saveSwitch (for key: String){
+        defaults.set(key, forKey: Keys.currentPlayResultSwitch.rawValue)
+    }
+    
+    func loadSwitch (for keys: Keys) -> String? {
+        return defaults.string(forKey: keys.rawValue)
+    }
+    
+  
 }
 

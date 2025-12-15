@@ -8,7 +8,7 @@ import UIKit
 import SnapKit
 import Foundation
 
-class ViewController3Settings: UIViewController{
+class ViewController3Settings: UIViewController {
     
     let saver = SaveLoadManager()
     var standartHeightToLabelsButtons: CGFloat = 50
@@ -20,6 +20,7 @@ class ViewController3Settings: UIViewController{
     var name = String()
     var gameSettings = Parameter(name: "", car: 0, border: 0, timer: 0)
     var seconds: Int = 0
+    var userImageName = ""
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -46,6 +47,7 @@ class ViewController3Settings: UIViewController{
     
     private let addImageButton: UIButton = {
         let button = UIButton()
+        button.setTitle("addImage", for: .normal)
         button.setImage(UIImage(named: "addImage"), for: .normal)
         return button
     }()
@@ -165,10 +167,10 @@ class ViewController3Settings: UIViewController{
         buttonLeftActionBarriers()
         buttonRightActionBarriers()
         loadInformation()
-        print(gameSettings.border, gameSettings.car)
         switcher()
         motionPictureCar()
         motionPictureBarrier()
+        addPhotoImageButton()
     }
     
     override func viewDidLayoutSubviews() {
@@ -177,6 +179,14 @@ class ViewController3Settings: UIViewController{
     }
     
     //MARK: Actions to buttons
+    
+    func addPhotoImageButton(){
+        let action = UIAction{_ in
+            self.showImagePickerAlert()
+            print("done")
+        }
+        addImageButton.addAction(action, for: .touchUpInside)
+    }
     
     func buttonSettingsAction(){
         let action = UIAction {_ in
@@ -257,6 +267,14 @@ class ViewController3Settings: UIViewController{
         viewCar.addSubview(chooseImageCar)
         frameToBarriers.addSubview(viewToNabeBarriersUnderFoto)
         viewBorder.addSubview(chooseImageBorder)
+        
+    }
+    
+    func loadUserImage(){
+//        guard let name = saver.loadImage(name: userImageName) else {return}
+        guard let name = saver.loadPhotoName(for: Keys.photoName) else {return}
+        guard let image = saver.loadImage(name: name) else {return}
+        playerImageCircle.image = UIImage(named: image)
     }
     
     //MARK: Constraints adding
@@ -537,23 +555,13 @@ class ViewController3Settings: UIViewController{
     // MARK: Saver
     func saveInformation(_ parameter: Parameter){
         if let text = textField.text {
-//            saver.save(text)
-//            if let someName = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
-//                name = someName
-//            }
             gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds)
-//            UserDefaults.standard.set(encodable: parameter, for: Keys.parameters.rawValue)
             saver.saveDefaults(gameSettings)
             print(gameSettings.car, gameSettings.border)
         }
     }
     
     func loadInformation(){
-//        if let text = UserDefaults.standard.string(forKey: Keys.text.rawValue) {
-//            textField.text = text
-//        } else {
-//            textField.placeholder = "Player"
-//        }
         guard let parametrsLoad = saver.loadDefaults() else {
             return
         }
@@ -561,5 +569,49 @@ class ViewController3Settings: UIViewController{
         gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border, timer: parametrsLoad.timer)
         counterCars = gameSettings.car
         counterBarriers = gameSettings.border
+    }
+    
+    private func imagePicker(_ source: UIImagePickerController.SourceType) {
+        let imagePicker = UIImagePickerController()
+        imagePicker.delegate = self
+        imagePicker.sourceType = source
+        present(imagePicker, animated: true)
+    }
+    
+    private func showImagePickerAlert(){
+        let alert = UIAlertController(title: "Choose Photo", message: nil, preferredStyle: .actionSheet)
+        
+        let camera = UIAlertAction(title: "Camera", style: .default) { [weak self] _ in
+            self?.imagePicker(.camera)
+        }
+        let memory = UIAlertAction(title: "Memory Library", style: .default) {[weak self] _ in
+            self?.imagePicker(.photoLibrary)
+        }
+        let back = UIAlertAction(title: "Back", style: .cancel)
+        
+        alert.addAction(camera)
+        alert.addAction(memory)
+        alert.addAction(back)
+        
+        present(alert, animated: true)
+    }
+    
+   
+}
+
+extension ViewController3Settings: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
+        self.playerImageCircle.image = image
+        playerImageCircle.alpha = 1
+        guard let someImage = saver.saveImage(image: image) else {return}
+        userImageName = someImage
+        saver.savePhotoName(userImageName)
+        addImageButton.isHidden = true
+        picker.dismiss(animated: true)
+    }
+    
+    public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
     }
 }

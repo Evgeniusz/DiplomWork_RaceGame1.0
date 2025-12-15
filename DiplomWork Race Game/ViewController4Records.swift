@@ -13,11 +13,12 @@ class ViewController4Records: UIViewController {
     let standartOfsset: CGFloat = 16
     var resultDefaultArray : [Parameter] = []
     var firstStart = 0
+    var currentPlayResult = "zero"
     
     private let verticalStack: UIStackView = {
         let stack = UIStackView()
         stack.axis = .vertical
-        stack.distribution = .fillEqually
+        stack.distribution = .equalSpacing
         stack.alignment = .fill
         stack.spacing = 0
         return stack
@@ -57,24 +58,37 @@ class ViewController4Records: UIViewController {
     
     private func actionButtonBack(){
         let action = UIAction {_ in
+            self.tryToSveArrayResult()
             self.navigationController?.popViewController(animated: true)
         }
         buttonBack.addAction(action, for: .touchUpInside)
     }
     
     func start(){
-        loadData()
         addSubviews()
         makeAllObjectsPositions()
         actionButtonBack()
         motionInPage()
+        tryToLoadArraysResult()
         defaultRecordsBuild()
+        loadData()
         stackBuilding()
     }
     
     func loadData(){
+        guard let text = saver.loadSwitch(for: Keys.currentPlayResultSwitch) else {return}
+        currentPlayResult = text
+        
         guard let data = saver.loadDefaults() else {return}
         savedInformation = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer)
+        
+        if savedInformation.timer > 0 && currentPlayResult == "zero" {
+            resultDefaultArray.append(savedInformation)
+            currentPlayResult = "one"
+            saver.saveSwitch(for: currentPlayResult)
+        } else {
+            return
+        }
     }
     
     func addSubviews(){
@@ -149,20 +163,25 @@ class ViewController4Records: UIViewController {
     }
     // MARK: Work with array
     func defaultRecordsBuild(){
-        let player1 = Parameter(name: "Harry", car: 1, border: 1, timer: 18)
-        let player2 = Parameter(name: "Alessa", car: 3, border: 1, timer: 32)
-        let player3 = Parameter(name: "Kris", car: 1, border: 2, timer: 16)
-        let player4 = Parameter(name: "Jill", car: 2, border: 1, timer: 90)
-        let player5 = Parameter(name: "Ada", car: 3, border: 1, timer: 18)
-        let player6 = Parameter(name: "Klar", car: 1, border: 1, timer: 34)
-        let player7 = Parameter(name: "Leon", car: 1, border: 3, timer: 56)
-        let player8 = Parameter(name: "Deacon", car: 2, border: 3, timer: 47)
-        let player9 = Parameter(name: "Boozer", car: 1, border: 1, timer: 89)
-        let player10 = Parameter(name: "Geralt", car: 3, border: 2, timer: 100)
-        resultDefaultArray = [player1, player2, player3, player4, player5, player6, player7, player8, player9, player10]
+        if resultDefaultArray.isEmpty == true {
+            let player1 = Parameter(name: "Harry", car: 1, border: 1, timer: 18)
+            let player2 = Parameter(name: "Alessa", car: 3, border: 1, timer: 32)
+            let player3 = Parameter(name: "Kris", car: 1, border: 2, timer: 16)
+            let player4 = Parameter(name: "Jill", car: 2, border: 1, timer: 90)
+            let player5 = Parameter(name: "Ada", car: 3, border: 1, timer: 18)
+            let player6 = Parameter(name: "Klar", car: 1, border: 1, timer: 34)
+            let player7 = Parameter(name: "Leon", car: 1, border: 3, timer: 56)
+            let player8 = Parameter(name: "Deacon", car: 2, border: 3, timer: 47)
+            let player9 = Parameter(name: "Boozer", car: 1, border: 1, timer: 89)
+            let player10 = Parameter(name: "Geralt", car: 3, border: 2, timer: 100)
+            resultDefaultArray = [player1, player2, player3, player4, player5, player6, player7, player8, player9, player10]
+        } else {
+            return
+        }
     }
     // MARK: Stack of results building
     func stackBuilding(){
+        resultDefaultArray = resultDefaultArray.sorted(by: {$0.timer>$1.timer})
         for (i, lines) in resultDefaultArray.enumerated(){
             let rowStack = UIStackView()
             rowStack.axis = .horizontal
@@ -213,5 +232,16 @@ class ViewController4Records: UIViewController {
         default: break
         }
         return name
+    }
+    
+    func tryToSveArrayResult(){
+        saver.saveArrayTry(resultDefaultArray)
+            }
+    
+    func tryToLoadArraysResult(){
+        guard let data = saver.loadArrayTry() else {return}
+        resultDefaultArray = data
+        print(resultDefaultArray.count)
+        print("done")
     }
 }

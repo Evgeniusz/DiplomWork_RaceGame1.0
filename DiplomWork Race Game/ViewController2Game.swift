@@ -52,6 +52,7 @@ class ViewController2Game: UIViewController {
     var nameCarBySwitch = String()
     var resultPoints = Int()
     var seconds = 0
+    var currentPlayResult = "zero"
     
     //MARK: buttons and views autlets
     
@@ -150,6 +151,7 @@ class ViewController2Game: UIViewController {
     
     //    MARK: Start screen build
     func startGame(){
+        forRecordsSaveFunctionLoadData()
         visualMainViewsBuild()
         imagesNaming()
         buttonStartAction()
@@ -157,6 +159,12 @@ class ViewController2Game: UIViewController {
         buttonBackAction()
         carsOnFirstScreenBeforeStart()
         carsOnFirstScreenBeforeStart2()
+    }
+    
+    func forRecordsSaveFunctionLoadData(){
+//        let data = saver.load(for: Keys.result)
+         
+        saver.saveSwitch(for: currentPlayResult)
     }
     
     func visualMainViewsBuild(){
