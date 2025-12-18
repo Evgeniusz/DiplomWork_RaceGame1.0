@@ -182,7 +182,7 @@ class ViewController4Records: UIViewController {
     // MARK: Stack of results building
     func stackBuilding(){
         resultDefaultArray = resultDefaultArray.sorted(by: {$0.timer>$1.timer})
-        for (i, lines) in resultDefaultArray.enumerated(){
+        for (_, lines) in resultDefaultArray.enumerated(){
             let rowStack = UIStackView()
             rowStack.axis = .horizontal
             rowStack.spacing = 0
@@ -192,7 +192,7 @@ class ViewController4Records: UIViewController {
             let carName = carName(for: lines.car)
             let borderName = borderName(for: lines.border)
             let cell = [lines.name, carName, borderName, String(lines.timer)]
-            for (i, data) in cell.enumerated() {
+            for (_, data) in cell.enumerated() {
                 let rows = UIStackView()
                 rows.axis = .vertical
                 rowStack.addArrangedSubview(rows)

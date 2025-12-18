@@ -216,7 +216,7 @@ class ViewController: UIViewController {
     }
     
     func gradientMove(){
-        var arrayButtons: [UIButton] = [buttonStartGame, buttonSettings, buttonRecords]
+        let arrayButtons: [UIButton] = [buttonStartGame, buttonSettings, buttonRecords]
 //        let button = buttonStartGame
         for button in arrayButtons {
             let gradient = CAGradientLayer()

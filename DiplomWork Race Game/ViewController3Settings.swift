@@ -47,6 +47,7 @@ class ViewController3Settings: UIViewController {
     
     private let addImageButton: UIButton = {
         let button = UIButton()
+        button.alpha = 1
         button.setTitle("addImage", for: .normal)
         button.setImage(UIImage(named: "addImage"), for: .normal)
         return button
@@ -166,6 +167,7 @@ class ViewController3Settings: UIViewController {
         buttonRightActionCars()
         buttonLeftActionBarriers()
         buttonRightActionBarriers()
+        loadUserImage()
         loadInformation()
         switcher()
         motionPictureCar()
@@ -251,7 +253,8 @@ class ViewController3Settings: UIViewController {
         view.addSubview(buttonSettingsBack)
         view.addSubview(containerCircle)
         view.addSubview(playerImageCircle)
-        view.addSubview(addImageButton)
+        playerImageCircle.addSubview(addImageButton)
+        playerImageCircle.isUserInteractionEnabled = true
         view.addSubview(textField)
         view.addSubview(labelToChooseCar)
         view.addSubview(frameToCars)
@@ -271,10 +274,10 @@ class ViewController3Settings: UIViewController {
     }
     
     func loadUserImage(){
-//        guard let name = saver.loadImage(name: userImageName) else {return}
         guard let name = saver.loadPhotoName(for: Keys.photoName) else {return}
         guard let image = saver.loadImage(name: name) else {return}
-        playerImageCircle.image = UIImage(named: image)
+        addImageButton.setImage(image, for: .normal)
+        configureUserAvatar()
     }
     
     //MARK: Constraints adding
@@ -596,18 +599,25 @@ class ViewController3Settings: UIViewController {
         present(alert, animated: true)
     }
     
+    func configureUserAvatar(){
+        playerImageCircle.alpha = 1
+        addImageButton.snp.remakeConstraints { make in
+            make.width.height.equalToSuperview()
+            make.center.equalToSuperview()
+        }
+    }
    
 }
 
 extension ViewController3Settings: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-        self.playerImageCircle.image = image
-        playerImageCircle.alpha = 1
+        self.addImageButton.setImage(image, for: .normal)
+        self.configureUserAvatar()
         guard let someImage = saver.saveImage(image: image) else {return}
         userImageName = someImage
         saver.savePhotoName(userImageName)
-        addImageButton.isHidden = true
+        
         picker.dismiss(animated: true)
     }
     
