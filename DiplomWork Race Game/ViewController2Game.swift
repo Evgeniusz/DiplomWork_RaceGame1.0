@@ -10,56 +10,61 @@ import SnapKit
 
 class ViewController2Game: UIViewController {
     // MARK: Global Data
-    
-    var xPositionY:CGFloat = 0                                //пока не задействован
+    var gameParametr = Parameter(name: "", car: 0, border: 0, timer: 0)
+    let saver = SaveLoadManager()
+    var recognizer = UIGestureRecognizer()
+    var longTapRecognizer = UILongPressGestureRecognizer()
+    var timer = Timer()
+    var seconds = 0
+    var intersectTimer = Timer()
+    var timerLR = Timer()
+    var pauseMotionController: Int = 1
     let screenHeight = UIScreen.main.bounds.height
     let screenWidth = UIScreen.main.bounds.width
     let coeficienteOfRoadLenght: Double = 1.8                            //road lenght and speed changing (visual)
     var carWidhth = CGFloat()
     var carHeight = CGFloat()
+    let textLabelsSize: CGFloat = 50
     var startCarOffsetInset = CGFloat()
     var carCurrentLeftOffset: CGFloat = 0
     var carCurrentRightOffset: CGFloat = 0
     var speedDurationForAnimation = 3.0                      //speed changing (programm)
-    var recognizer = UIGestureRecognizer()
-    var longTapRecognizer = UILongPressGestureRecognizer()
-    var timer = Timer()
     var xCarMotionLR: CGFloat = 20                           //long cornering change
     var standartAnimationDuration: Double = 0.3
     var standartOffsetInset: CGFloat = 45
     var standartOffsetButtonsSustem: CGFloat = 16
     var buttonsStandartOffsetInset: CGFloat = 50
     let standartOfsetInsetForLabels: CGFloat = 25
-    let textLabelsSize: CGFloat = 50
+    var shadowsForTreesRadius: CGFloat = 20
+    var shadowsForCarsAndOth: CGFloat = 10
     var loadNameRoadToMotionFunction = UIImageView()
-    var pauseMotionController: Int = 1
     var arrayStartLoadTrees: [UIImageView] = []
     var arrayStartLoadTrees2: [UIImageView] = []
     var arrayStartLoadTrees3: [UIImageView] = []
+    var arrayObjectsOnRoad: [UIImageView] = []
+    var arrayObjectsOnRoad2: [UIImageView] = []
+    var arrayObjectsOnRoad3: [UIImageView] = []
     var arrayTreesImagesNames: [String] = ["tree","tree2","tree3"]
     var arrayCarsImagesNames: [String] = ["ferarri", "bmwM1", "evoX"]
     var arrayBigCarsRotateImagesNames: [String] = ["bigCar", "bigCar1", "bigCar2", "bigCar3"]
     var arrayCarsR: [String] = ["ferarriR", "bmwM1R", "evoXR"]
     var arayBigCarsRotate: [String] = ["bigCarR", "bigCarR1", "bigCarR2", "bigCarR3"]
-    var arrayObjectsOnRoad: [UIImageView] = []
-    var arrayObjectsOnRoad2: [UIImageView] = []
-    var arrayObjectsOnRoad3: [UIImageView] = []
-    var shadowsForTreesRadius: CGFloat = 20
-    var shadowsForCarsAndOth: CGFloat = 10
     var durationForSpeedMotionForRotateCars: Double = 3
-    var gameParametr = Parameter(name: "", car: 0, border: 0, timer: 0)
-    let saver = SaveLoadManager()
     var nameCarBySwitch = String()
     var resultPoints = Int()
-    var seconds = 0
     var currentPlayResult = "zero"
-    var intersectTimer = Timer()
     let borderScreenLineRight = UIView()
     let borderScreenLineLeft = UIView()
     var dimensionsWidthHolesAndHatchesImages = 80
     var dimensionsHeightHolesAndHathcesImages = 50
     var minimaizerForIntersectionsHolesAndHatchesFrames = 10
-    var globalTimer = Timer()
+    var motionAnimatorSceneOne: UIViewPropertyAnimator?      //
+    var motionAnimatorSceneTwo: UIViewPropertyAnimator?     //
+    var motionAnimatorSceneThree: UIViewPropertyAnimator?     //
+    var motionAnimatorCarOne: UIViewPropertyAnimator?
+    var motionAnimatorCarTwo: UIViewPropertyAnimator?
+    var motionAnimatorHole: UIViewPropertyAnimator?
+    var motionAnimatorHatch: UIViewPropertyAnimator?
 
     //MARK: buttons and views autlets
     
@@ -145,44 +150,19 @@ class ViewController2Game: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         checkCarDimensions()
-//        startGame()
+        startGame()
         driveButtonsVision()
         buttonLeftAction()
         buttonRightAction()
         loadData()
-        glodalTimer()
     }
-    
-//    override func viewDidDisappear(_ animated: Bool) {                                              //изменения в попытке остановить анимацию 1
-//        super.viewDidDisappear(animated)
-//        deleteAllAnimation(view: view)
-//
-//    }
     
     override var prefersStatusBarHidden: Bool {
         return true
     }
     
-    func deleteAllAnimation(view: UIView){                                                             //изменения в попытке остановить анимацию 2
-        view.layer.removeAllAnimations()
-        
-            self.view.subviews.forEach({$0.layer.removeAllAnimations()})
-            self.view.layer.removeAllAnimations()
-            self.view.layoutIfNeeded()
-        
-        for subviews in view.subviews {
-            deleteAllAnimation(view: subviews)
-        }
-    }
     
     //    MARK: Start screen build
-    func glodalTimer(){                                                                                //изменения в попытке остановить анимацию 3
-        globalTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in
-            guard let self = self else {return}
-            self.startGame()
-        }
-        globalTimer.fire()
-    }
     
     func startGame(){
         forRecordsSaveFunctionLoadData()
@@ -197,7 +177,6 @@ class ViewController2Game: UIViewController {
     
     func forRecordsSaveFunctionLoadData(){
         //        let data = saver.load(for: Keys.result)
-        
         saver.saveSwitch(for: currentPlayResult)
     }
     
@@ -208,7 +187,7 @@ class ViewController2Game: UIViewController {
         roadFrameContainer.addSubview(imageRoad)
         roadFrameContainer.addSubview(imageRoad2)
         roadFrameContainer.addSubview(imageRoad3)
-        motionObjectContainer.addSubview(car) // добавить препятствия перед авто что бы она проезжала снизу
+        motionObjectContainer.addSubview(car)
         motionObjectContainer.addSubview(leftRoadContainer)
         motionObjectContainer.addSubview(rightRoadContainer)
         view.addSubview(buttonStart)
@@ -335,8 +314,8 @@ class ViewController2Game: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-//        car.dropShadow(radius: shadowsForCarsAndOth)
-//        car.roundCorners(radius: xCarMotionLR)
+        car.dropShadow(radius: shadowsForCarsAndOth)
+        car.roundCorners(radius: xCarMotionLR)
         firstStartShadows()
     }
     
@@ -381,31 +360,34 @@ class ViewController2Game: UIViewController {
     }
     //    MARK: Road animation block
     
-    func motion(){
-        
-        pauseMotionController = 1
-        roadFrameContainer.bringSubviewToFront(imageRoad)
-        roadFrameContainer.sendSubviewToBack(imageRoad3)
-        imageRoad.snp.remakeConstraints { make in
-            make.width.equalTo(roadFrameContainer.snp.width)
-            make.height.equalTo(screenHeight*coeficienteOfRoadLenght)
-            make.top.equalTo(roadFrameContainer.snp.bottom).inset(xPositionY)
+
+    func motion(){     //Try Work with Motion Animator
+    print ("motion block One")
+            pauseMotionController = 1
+            roadFrameContainer.bringSubviewToFront(imageRoad)
+            roadFrameContainer.sendSubviewToBack(imageRoad3)
+            imageRoad.snp.remakeConstraints { make in
+                make.width.equalTo(roadFrameContainer.snp.width)
+                make.height.equalTo(screenHeight*coeficienteOfRoadLenght)
+                make.top.equalTo(roadFrameContainer.snp.bottom)
+            }
+    
+        motionAnimatorSceneOne = UIViewPropertyAnimator (duration: speedDurationForAnimation, curve: .linear) {
+                self.view.layoutIfNeeded()
+            }
+                motionAnimatorSceneOne?.addCompletion { _ in
+                self.motion2()
+                self.deleteTreeOrBorder(array: self.arrayStartLoadTrees)
+                self.arrayStartLoadTrees.removeAll()
+                self.deleteTreeOrBorder(array: self.arrayObjectsOnRoad)
+                self.arrayObjectsOnRoad.removeAll()
+                self.globalFuncCreateTreesAndBorders()
+            }
+        motionAnimatorSceneOne?.startAnimation()
         }
-        
-        UIView.animate(withDuration: speedDurationForAnimation, delay: 0, options: .curveLinear) {
-            self.view.layoutIfNeeded()
-        } completion: { [weak self] _ in                                                               //изменения в попытке остановить анимацию 5 - проверка контроллера
-            guard let self = self else {return}
-            self.motion2()
-            self.deleteTreeOrBorder(array: self.arrayStartLoadTrees)
-            self.arrayStartLoadTrees.removeAll()                  //Point
-            self.deleteTreeOrBorder(array: self.arrayObjectsOnRoad)
-            self.arrayObjectsOnRoad.removeAll()
-            self.globalFuncCreateTreesAndBorders()
-        }
-    }
 
     func motion2(){
+        print ("motion block Two")
         pauseMotionController = 6
         imageRoad.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad2)
@@ -425,8 +407,8 @@ class ViewController2Game: UIViewController {
         self.motion3()
     }
     
-    func motion3(){
-        
+    func motion3(){   //try work with motion animator
+        print ("motion block Three")
         pauseMotionController = 2
         roadFrameContainer.bringSubviewToFront(imageRoad2)
         imageRoad2.snp.remakeConstraints { make in
@@ -435,10 +417,10 @@ class ViewController2Game: UIViewController {
             make.top.equalTo(roadFrameContainer.snp.bottom)
         }
         
-        UIView.animate(withDuration: speedDurationForAnimation, delay: 0, options: .curveLinear) {
+        motionAnimatorSceneTwo = UIViewPropertyAnimator(duration: speedDurationForAnimation, curve: .linear) {
             self.view.layoutIfNeeded()
-        } completion: { [weak self] _ in                                                                 //изменения в попытке остановить анимацию 6 - проверка контроллера
-            guard let self = self else {return}
+        }
+        motionAnimatorSceneTwo?.addCompletion { _ in                                                                 //изменения в попытке остановить анимацию 6 - проверка контроллера
             self.motion4()
             self.deleteTreeOrBorder(array: self.arrayStartLoadTrees2)
             self.arrayStartLoadTrees2.removeAll()
@@ -446,9 +428,11 @@ class ViewController2Game: UIViewController {
             self.arrayObjectsOnRoad2.removeAll()
             self.globalFuncCreateTreesAndBorders()
         }
+        motionAnimatorSceneTwo?.startAnimation()
     }
     
     func motion4(){
+        print ("motion block Four")
         pauseMotionController = 5
         imageRoad2.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad3)
@@ -470,9 +454,9 @@ class ViewController2Game: UIViewController {
         self.motion5()
     }
     
-    func motion5(){
+    func motion5(){                                                  // try with motion Animations
+        print ("motion block Five")
         roadFrameContainer.bringSubviewToFront(imageRoad3)
-        
         pauseMotionController = 3
         imageRoad3.snp.remakeConstraints { make in
             make.width.equalTo(roadFrameContainer.snp.width)
@@ -480,9 +464,10 @@ class ViewController2Game: UIViewController {
             make.top.equalTo(roadFrameContainer.snp.bottom)
         }
         
-        UIView.animate(withDuration: speedDurationForAnimation, delay: 0, options: .curveLinear) {
+        motionAnimatorSceneThree = UIViewPropertyAnimator(duration: speedDurationForAnimation, curve: .linear) {
             self.view.layoutIfNeeded()
-        } completion: { [weak self] _ in                                                                  //изменения в попытке остановить анимацию 7 - проверка контроллера
+        }
+        motionAnimatorSceneThree?.addCompletion { [weak self] _ in
             guard let self = self else {return}
             self.motion6()
             self.deleteTreeOrBorder(array: self.arrayStartLoadTrees3)
@@ -490,11 +475,12 @@ class ViewController2Game: UIViewController {
             self.deleteTreeOrBorder(array: self.arrayObjectsOnRoad3)
             self.arrayObjectsOnRoad3.removeAll()
             self.globalFuncCreateTreesAndBorders()
-            
         }
+        motionAnimatorSceneThree?.startAnimation()
     }
     
     func motion6(){
+        print ("motion block Six")
         pauseMotionController = 6
         imageRoad3.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad)
@@ -524,7 +510,7 @@ class ViewController2Game: UIViewController {
             self.buttonStart.isHidden = true
             self.buttonLeft.isHidden = false
             self.buttonRight.isHidden = false
-            self.timerLabelCounter()
+            self.timerLabelCounter(secondsGlobal: self.seconds)
             self.durationForSpeedMotionForRotateCars -= 1      //adding speed
         }
         buttonStart.addAction(action, for: .touchUpInside)
@@ -565,7 +551,8 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonLeftActionLinear(){
-        timer = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) { timer in
+        timerLR = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) {[weak self] timer in    // one more
+            guard let self = self else {return}
             if self.buttonLeft.isTouchInside == true {
                 UIView.animate(withDuration: self.standartAnimationDuration, delay: 0, options: .curveLinear) {
                     self.carCurrentLeftOffset -= self.xCarMotionLR
@@ -584,11 +571,11 @@ class ViewController2Game: UIViewController {
                 self.view.layoutIfNeeded()
             }
         }
-        timer.fire()
+        timerLR.fire()
     }
     
     func carStop(){
-        self.timer.invalidate()
+        self.timerLR.invalidate()
         //        self.car.center.x += 0                                              //режим для остановки без пинга через frame
         //        self.car.transform = self.car.transform.translatedBy(x: 0, y: 0)
         self.view.layoutIfNeeded()
@@ -643,7 +630,8 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonRightActionLinear(){
-        timer = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) { timer in
+        timerLR = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) { [weak self] timer in   // one more
+            guard let self = self else { return }
             if self.buttonRight.isTouchInside {
                 UIView.animate(withDuration: self.standartAnimationDuration, delay: 0, options: .curveLinear) {
                     //                    self.car.center.x += self.xCarMotion
@@ -652,11 +640,10 @@ class ViewController2Game: UIViewController {
                 self.view.layoutIfNeeded()
             }
         }
-        timer.fire()
+        timerLR.fire()
     }
     //    MARK: Timer - dont forget to invalidate()
-    func timerLabelCounter(){
-        seconds = 0
+    func timerLabelCounter(secondsGlobal: Int){
         let shadow = NSShadow()
         shadow.shadowOffset = CGSize(width: 5, height: 5)
         shadow.shadowColor = UIColor.black
@@ -669,59 +656,62 @@ class ViewController2Game: UIViewController {
         let atributedString = NSMutableAttributedString(string: "\(seconds)", attributes: atributesForSeconds)
         timerLabel.attributedText = atributedString
         
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { timer in
-            self.seconds += 1
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) {[weak self] timer in              // one more
+            guard let self = self else {return}
+            seconds += 1
             self.timerLabel.text = "\(self.seconds)"
         }
         timer.fire()
         view.layoutIfNeeded()
+        
     }
     
     //MARK: Work with closure
     func buttonBackAction(){
         let action = UIAction {_ in
-            self.alertBackPause("Pause", "Wait for you", quitActionHandler:  {
+            self.alertBackPause("Pause", "Wait for you", returnHandlerAction: {
+                self.backToGame()
+            }, quitActionHandler:  {
                 self.saveData()
                 self.navigationController?.popViewController(animated: true)
-                self.globalTimer.invalidate()                                            //изменения в попытке остановить анимацию 8 - остановка всего
-                self.timer.invalidate()
-                self.intersectTimer.invalidate()
-                self.stopAllAnimationsNow()
-//                UIView.setAnimationsEnabled(false)
-//                self.deleteAllAnimation(view: self.view)
-//                UIApplication.shared.windows.forEach { window in
-//                        stopAnimations(in: window)
-//                    }
-                
-//                MARK: HEREEEEEEE
+                self.stopGame()
             })
             self.pause()
-            print ("pause")
         }
         backButton.addAction(action, for: .touchUpInside)
     }
-    
-    func stopAllAnimationsNow() {
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-            windowScene.windows.forEach { window in
-                window.subviews.forEach { $0.layer.removeAllAnimations() }
-            }
-        } //изменения в попытке остановить анимацию 9 - остановка всего
-    }
-    
-    func pauseSwitcher() {
-        //        switch pauseController {
-        //        case 1: xPositionY = imageRoad.frame.origin.y
-        //        case 2: xPositionY = imageRoad2.frame.origin.y
-        //        case 3: xPositionY = imageRoad3.frame.origin.y
-        //        default: return
-        //        }
-    }
-    
+//    MARK: Block pause stop ANIMATION
         func pause () {
-//            UIView.setAnimationsEnabled(false)
-            
+            self.motionAnimatorSceneOne?.pauseAnimation()
+            self.motionAnimatorSceneTwo?.pauseAnimation()
+            self.motionAnimatorSceneThree?.pauseAnimation()
+            self.motionAnimatorHatch?.pauseAnimation()
+            self.motionAnimatorHole?.pauseAnimation()
+            self.motionAnimatorCarOne?.pauseAnimation()
+            timer.invalidate()
+            timerLabel.text = "\(seconds)"
         }
+    
+    func stopGame() {
+        self.timer.invalidate()
+        self.intersectTimer.invalidate()
+        self.motionAnimatorSceneOne?.stopAnimation(true)
+        self.motionAnimatorSceneTwo?.stopAnimation(true)
+        self.motionAnimatorSceneThree?.stopAnimation(true)
+        self.motionAnimatorHatch?.stopAnimation(true)
+        self.motionAnimatorHole?.stopAnimation(true)
+        self.motionAnimatorCarOne?.stopAnimation(true)
+    }
+    
+    func backToGame(){
+        self.motionAnimatorSceneOne?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.motionAnimatorSceneTwo?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.motionAnimatorSceneThree?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.motionAnimatorHatch?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.motionAnimatorHole?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.motionAnimatorCarOne?.continueAnimation(withTimingParameters: nil, durationFactor: 0)
+        self.timerLabelCounter(secondsGlobal: seconds)
+    }
     
     // MARK: Enviroment build -> "EnvB"
     
@@ -752,7 +742,6 @@ class ViewController2Game: UIViewController {
         motionObjectContainer.addSubview(containerTwo)
         motionObjectContainer.addSubview(containerThree)
         
-        //        motionObjectContainer.clipsToBounds = false
         leftRoadContainer.addSubview(viewOne)
         leftRoadContainer.addSubview(viewTwo)
         leftRoadContainer.addSubview(viewThree)
@@ -1013,20 +1002,18 @@ class ViewController2Game: UIViewController {
             hatchVisionOtherLayer.image = UIImage(named: "barrierHole")//
 //            hatch.image = UIImage(named: "barrierHole")
             roadFrameContainer.addSubview(hatchVisionOtherLayer)
-            hatch.layer.borderColor = .init(red: 255, green: 0, blue: 0, alpha: 1)
-            hatch.layer.borderWidth = 2
 //            roadFrameContainer.sendSubviewToBack(hatch)
-            print("done")
-            print("\(hatch.frame) - ha, \(hatchVisionOtherLayer.frame) - other")
         }
         
-        UIView.animate(withDuration: self.durationForSpeedMotionForRotateCars, delay: 0, options: .curveLinear) {
+        motionAnimatorHatch = UIViewPropertyAnimator(duration: durationForSpeedMotionForRotateCars, curve: .linear) {
             hatch.center.y += self.screenHeight+140
             hatchVisionOtherLayer.center.y = hatch.center.y //+= self.screenHeight+140
-        } completion: { _ in
+        }
+        motionAnimatorHatch?.addCompletion { _ in
             hatch.removeFromSuperview()
             hatchVisionOtherLayer.removeFromSuperview()
         }
+        motionAnimatorHatch?.startAnimation()
     }
     
     func createAllRoadBorders(){    //wtf - ALWAYS LOOK ON FUNCTION NAME BEFORE
@@ -1045,20 +1032,24 @@ class ViewController2Game: UIViewController {
             motionObjectContainer.addSubview(hole)
             roadFrameContainer.addSubview(holeVisionOnOtherLayer)
 //            motionObjectContainer.sendSubviewToBack(hole)
-            UIView.animate(withDuration: self.durationForSpeedMotionForRotateCars, delay: 0, options: .curveLinear) {
+            motionAnimatorHole = UIViewPropertyAnimator(duration: durationForSpeedMotionForRotateCars, curve: .linear) {
                 hole.center.y += self.screenHeight+140
                 holeVisionOnOtherLayer.center.y = hole.center.y
-            } completion: { _ in
+            }
+            motionAnimatorHole?.addCompletion { _ in
                 hole.removeFromSuperview()
             }
         }
+        motionAnimatorHole?.startAnimation()
     }
+    
     //    MARK: Cars - build
     func carsOnFirstScreenBeforeStart(){
         var secondsBeforeStart = 0
         let someCar = UIImageView()
         let timeInterval = Double.random(in: 2...6)
-        let beforeStartGameTimer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) { timer in
+        let beforeStartGameTimer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) {[weak self] timer in   // one more try
+            guard let self = self else {return}
             secondsBeforeStart+=1
             if secondsBeforeStart % 2 == 0 {
                 
@@ -1071,21 +1062,24 @@ class ViewController2Game: UIViewController {
                 someCar.dropShadow(radius: self.shadowsForCarsAndOth)
             }
             
-            UIView.animate(withDuration: self.durationForSpeedMotionForRotateCars, delay: 0, options: .curveLinear) {
+            motionAnimatorCarOne = UIViewPropertyAnimator (duration: durationForSpeedMotionForRotateCars, curve: .linear) {
                 someCar.center.y += self.screenHeight+100
-            } completion: { _ in
+            }
+            motionAnimatorCarOne?.addCompletion { _ in
                 someCar.removeFromSuperview()
             }
-            
+            motionAnimatorCarOne?.startAnimation()
         }
         beforeStartGameTimer.fire()
+       
     }
     
     func carsOnFirstScreenBeforeStart2(){
         var secondsBeforeStart2 = 0
         let timeInterval = Double.random(in: 2...5)
         let someCar = UIImageView()
-        let beforeStartGameTimer2 = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) { timer in
+        let beforeStartGameTimer2 = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true) { [weak self] timer in    //поптыка с таймерами
+            guard let self = self else {return}
             secondsBeforeStart2 += 1
             if secondsBeforeStart2 % 2 == 1 {
                 
@@ -1100,6 +1094,7 @@ class ViewController2Game: UIViewController {
                     someCar.center.y += self.screenHeight+100
                 } completion: { _ in
                     someCar.removeFromSuperview()
+                    
                 }
             }
         }
@@ -1147,7 +1142,8 @@ class ViewController2Game: UIViewController {
     }
     
     func intersectTimerOn(){
-        intersectTimer = Timer.scheduledTimer(withTimeInterval: 0.01, repeats: true) {intersectTimer in
+        intersectTimer = Timer.scheduledTimer(withTimeInterval: 0.01, repeats: true) {[weak self] intersectTimer in
+            guard let self = self else {return}
             self.intersectsObjects()
         }
         intersectTimer.fire()
