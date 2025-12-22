@@ -45,4 +45,42 @@ extension UIViewController {
         present(alert, animated: true)
     }
     
+    func allertIntersection(_ title: String, restartButton: (()->Void)? = nil, mainMenuButton: (()->Void)? = nil){
+        let alert = UIAlertController(title: title, message: nil, preferredStyle: .actionSheet)
+        
+        let restartButton = UIAlertAction(title: "Restart", style: .cancel) {_ in
+            restartButton?()
+        }
+        let mainMenu = UIAlertAction(title: "Menu", style: .destructive){_ in
+            mainMenuButton?()
+        }
+        
+        let crashContainer = UIView()
+        let crashView = UIImageView()
+        
+   
+        crashView.image = UIImage(named: "crash")
+        crashContainer.addSubview(crashView)
+        alert.view.addSubview(crashContainer)
+        
+        crashView.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(50)
+            make.centerX.equalToSuperview()
+            make.left.right.equalToSuperview()
+            make.height.equalTo(crashView.snp.width)
+        }
+        
+        crashContainer.snp.makeConstraints { make in
+            make.bottom.equalTo(alert.view.snp.top).offset(-50)
+            make.left.right.equalToSuperview()
+            make.height.equalTo(crashContainer.snp.width)
+        }
+        
+        
+        alert.addAction(restartButton)
+        alert.addAction(mainMenu)
+        
+        present(alert, animated: true)
+    }
+    
 }
