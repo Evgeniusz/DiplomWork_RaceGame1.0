@@ -130,5 +130,61 @@ class RoadAnimationController: UIViewPropertyAnimator {
  
 //                MARK: HEREEEEEEE
 
-
+//func restartGame(){
+//    let newVC = ViewController2Game()
+//        navigationController?.popViewController(animated: false)
+//    navigationController?.pushViewController(newVC, animated: false)
+//        let allViews = view.subviews
+//        let containerViews = motionObjectContainer.subviews
+//        let otherContainerViews = roadFrameContainer.subviews
+//        let leftContainer = leftRoadContainer.subviews
+//        let rightContainer = rightRoadContainer.subviews
+//        leftContainer.forEach({$0.removeFromSuperview()})
+//        rightContainer.forEach({$0.removeFromSuperview()})
+//        containerViews.forEach({$0.removeFromSuperview()})
+//        otherContainerViews.forEach({$0.removeFromSuperview()})
+//        allViews.forEach({$0.removeFromSuperview()})
+//
+//        let allViewsConstraints = [allViews, containerViews, otherContainerViews, leftContainer, rightContainer]
+//        for views in allViewsConstraints {
+//            for constraint in views {
+//                constraint.snp.removeConstraints()
+//            }
+//        }
+//        arrayStartLoadTrees.removeAll()
+//        arrayStartLoadTrees2.removeAll()
+//        arrayStartLoadTrees3.removeAll()
+//        arrayObjectsOnRoad.removeAll()
+//        arrayObjectsOnRoad2.removeAll()
+//        arrayObjectsOnRoad3.removeAll()
+//
+//        motionAnimatorSceneOne = nil
+//        motionAnimatorSceneTwo = nil
+//        motionAnimatorSceneThree = nil
+//        motionAnimatorHatch = nil
+//        motionAnimatorHole = nil
+//        motionAnimatorCarOne = nil
+//        motionAnimatorCarTwo = nil
+//        someCarForRandomCarsInGame = nil
+//        someCarForRandomCarsInGame2 = nil
+//
+//        seconds = 0
+//        timerLabel.text = "\(seconds)"
+//        pauseMotionController = 1
+//        carCurrentLeftOffset = startCarOffsetInset + 40
+//        carCurrentRightOffset = startCarOffsetInset + 60
+//        speedDurationForAnimation = 3.0
+//        durationForSpeedMotionForRotateCars = 3
+//
+//        timer = Timer()
+//        timerLR = Timer()
+//        intersectTimer = Timer()
+//        timerRandomCarOne = Timer()
+//        timerRandomCarTwo = Timer()
+//
+//        buttonStart.isHidden = false
+//
+//        self.firstStart()
+//}
+    
 
