@@ -15,6 +15,16 @@ class ViewController: UIViewController {
     var textOnMainMutableOne = "Push"
     var textOnMainMutableTwo = "START"
     var textOnMainMutableThree = "maboy"
+    let screenWidth = UIScreen.main.bounds.width
+    let screenHeight = UIScreen.main.bounds.height
+    let stammWeight:CGFloat = 402
+    let stammHeight:CGFloat = 874
+    var coefWidth: CGFloat = 0
+    var coefHeight: CGFloat = 0
+    let standartOffSetUnMuttable: CGFloat = 50
+    var startBottomOfset: CGFloat = 150
+    var globalOfssetBetweenLogoAndButtons: CGFloat = 500
+    var offsetBetweenButtons: CGFloat = 50
     
     
     private let labelGoToAction: UILabel = {
@@ -73,7 +83,9 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.uptimizationSizes()
         self.firstStart()
+        print(offsetBetweenButtons)
         // Do any additional setup after loading the view.
     }
     
@@ -91,6 +103,7 @@ class ViewController: UIViewController {
         self.goToStartGameAction()
         self.goToSettingsPageAction()
         self.goToReccordsPageAction()
+        print ("\(screenWidth) width - \(screenHeight) height")
                 
     }
     // MARK: Actions to buttons
@@ -134,34 +147,36 @@ class ViewController: UIViewController {
         
         gameNameLogo.image = UIImage(named: "LogoTwo")
         gameNameLogo.snp.makeConstraints{ make in
-            make.top.equalToSuperview().offset(150)
-            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().offset(startBottomOfset)
+            make.left.equalToSuperview().offset(standartOffSetUnMuttable)
+            make.right.equalToSuperview().inset(standartOffSetUnMuttable)
+            make.height.equalTo(gameNameLogo.snp.width).dividedBy(2.04)
         }
         
         buttonStartGame.snp.makeConstraints { make in
             make.centerX.equalToSuperview()
-            make.top.equalTo(gameNameLogo).offset(500)
-            make.left.equalTo(screen.origin.x).offset(50)
-            make.right.equalTo(screen.origin.y).inset(50)
+            make.top.equalTo(gameNameLogo).offset(globalOfssetBetweenLogoAndButtons)
+            make.left.equalTo(screen.origin.x).offset(standartOffSetUnMuttable)
+            make.right.equalTo(screen.origin.y).inset(standartOffSetUnMuttable)
         }
         
         buttonSettings.snp.makeConstraints {make in
             make.centerX.equalToSuperview()
-            make.top.equalTo(buttonStartGame).offset(50)
-            make.left.equalTo(screen.origin.x).offset(50)
-            make.right.equalTo(screen.origin.y).inset(50)
+            make.top.equalTo(buttonStartGame).offset(offsetBetweenButtons)
+            make.left.equalTo(screen.origin.x).offset(standartOffSetUnMuttable)
+            make.right.equalTo(screen.origin.y).inset(standartOffSetUnMuttable)
         }
         
         buttonRecords.snp.makeConstraints { make in
             make.centerX.equalToSuperview()
-            make.top.equalTo(buttonSettings).offset(50)
-            make.left.equalTo(screen.origin.x).offset(50)
-            make.right.equalTo(screen.origin.y).inset(50)
+            make.top.equalTo(buttonSettings).offset(offsetBetweenButtons)
+            make.left.equalTo(screen.origin.x).offset(standartOffSetUnMuttable)
+            make.right.equalTo(screen.origin.y).inset(standartOffSetUnMuttable)
         }
         
         labelGoToAction.snp.makeConstraints { make in
             make.centerX.equalToSuperview()
-            make.bottom.equalToSuperview().inset(50)
+            make.bottom.equalToSuperview().inset(offsetBetweenButtons)
         }
     }
     
@@ -285,6 +300,30 @@ class ViewController: UIViewController {
 //                gradient.removeFromSuperlayer()
 //            }
 //        }
-    
+    func uptimizationSizes() {
+        if screenWidth < stammWeight {
+            coefWidth = (stammWeight/screenWidth).rounded()
+        } else if screenWidth > stammWeight {
+            coefWidth = (screenWidth/stammWeight).rounded()
+        } else if screenWidth == stammWeight {
+            coefWidth = 1
+        }
+        
+        if screenHeight < stammHeight {
+            coefHeight = stammHeight/screenHeight
+            startBottomOfset = startBottomOfset/coefHeight
+            globalOfssetBetweenLogoAndButtons = globalOfssetBetweenLogoAndButtons/coefHeight
+            offsetBetweenButtons = offsetBetweenButtons/coefHeight
+        } else if screenHeight > stammHeight {
+            coefHeight = screenHeight/stammHeight
+            startBottomOfset = coefHeight*startBottomOfset
+            globalOfssetBetweenLogoAndButtons = globalOfssetBetweenLogoAndButtons*coefHeight
+            offsetBetweenButtons = offsetBetweenButtons*coefHeight
+        } else if screenHeight == stammHeight {
+            coefHeight = 1
+        }
+        
+        
+    }
    
 }

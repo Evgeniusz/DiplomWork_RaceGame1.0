@@ -13,12 +13,14 @@ final class Parameter: Codable {
     var car: Int
     var border: Int
     var timer: Int
+    var date : String
     
-    init(name: String, car: Int, border: Int, timer: Int) {
+    init(name: String, car: Int, border: Int, timer: Int, date: String) {
         self.name = name
         self.car = car
         self.border = border
         self.timer = timer
+        self.date = date
     }
     
 }

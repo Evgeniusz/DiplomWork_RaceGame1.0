@@ -18,9 +18,10 @@ class ViewController3Settings: UIViewController {
     var counterCars = 1
     var counterBarriers = 1
     var name = String()
-    var gameSettings = Parameter(name: "", car: 0, border: 0, timer: 0)
+    var gameSettings = Parameter(name: "", car: 0, border: 0, timer: 0, date: "")
     var seconds: Int = 0
     var userImageName = ""
+    var date: String = ""
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -558,7 +559,7 @@ class ViewController3Settings: UIViewController {
     // MARK: Saver
     func saveInformation(_ parameter: Parameter){
         if let text = textField.text {
-            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds)
+            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds, date: date)
             saver.saveDefaults(gameSettings)
             print(gameSettings.car, gameSettings.border)
         }
@@ -569,7 +570,7 @@ class ViewController3Settings: UIViewController {
             return
         }
         textField.text = parametrsLoad.name
-        gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border, timer: parametrsLoad.timer)
+        gameSettings = Parameter(name: parametrsLoad.name, car: parametrsLoad.car, border: parametrsLoad.border, timer: parametrsLoad.timer, date: parametrsLoad.date)
         counterCars = gameSettings.car
         counterBarriers = gameSettings.border
     }

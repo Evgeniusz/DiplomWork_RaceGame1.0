@@ -10,7 +10,7 @@ import SnapKit
 
 class ViewController2Game: UIViewController {
     // MARK: Global Data
-    var gameParametr = Parameter(name: "", car: 0, border: 0, timer: 0)
+    var gameParametr = Parameter(name: "", car: 0, border: 0, timer: 0, date: "")
     let saver = SaveLoadManager()
     var recognizer = UIGestureRecognizer()
     var longTapRecognizer = UILongPressGestureRecognizer()
@@ -71,6 +71,14 @@ class ViewController2Game: UIViewController {
     var someCarFrameForIntersects1: UIView?
     var someCarForRandomCarsInGame2: UIImageView?
     var someCarFrameForIntersects2: UIView?
+    
+    let currentDate: String = {
+        let date = Date()
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM d/yy HH:mm"
+        let string = formatter.string(from: date)
+        return string
+    }()
     //MARK: buttons and views autlets
     
     private let backButton: UIButton = {
@@ -1038,9 +1046,7 @@ class ViewController2Game: UIViewController {
         let chance = Int.random(in: 0...30)
         if chance%2 == 1 {
             hole.frame = CGRect(x: x+minimaizerForIntersectionsHolesAndHatchesFrames/2, y: -y, width: dimensionsWidthHolesAndHatchesImages-minimaizerForIntersectionsHolesAndHatchesFrames, height: dimensionsHeightHolesAndHathcesImages-minimaizerForIntersectionsHolesAndHatchesFrames)//now code which duplicate frames in two containers, try, why not
-            hole.layer.borderColor = .init(red: 255, green: 0, blue: 0, alpha: 1)
-            hole.layer.borderWidth = 3
-            holeVisionOnOtherLayer.frame = CGRect(x: x, y: -y, width: dimensionsWidthHolesAndHatchesImages, height: dimensionsHeightHolesAndHathcesImages)
+            holeVisionOnOtherLayer.frame = CGRect(x: x, y: -y, width: dimensionsWidthHolesAndHatchesImages-10, height: dimensionsHeightHolesAndHathcesImages-5)
             holeVisionOnOtherLayer.image = UIImage(named: "hole")
             motionObjectContainer.addSubview(hole)
             roadFrameContainer.addSubview(holeVisionOnOtherLayer)
@@ -1132,7 +1138,7 @@ class ViewController2Game: UIViewController {
     //    MARK: LOAD data function
     func loadData(){
         guard let data = saver.loadDefaults() else { return }
-        gameParametr = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer)
+        gameParametr = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer, date:data.date)
         
         if data.car == 3 {
             car.image = UIImage(named: "evoX")
@@ -1151,6 +1157,7 @@ class ViewController2Game: UIViewController {
     
     func saveData(){
         gameParametr.timer = seconds
+        gameParametr.date = currentDate
 //        print("look timer is \(gameParametr.timer)")
         saver.saveDefaults(gameParametr)
     }
@@ -1205,14 +1212,14 @@ class ViewController2Game: UIViewController {
         navigationController?.pushViewController(newVC, animated: false)
     }
     
-    func dateFormatter() {
-        let date = Date()
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d/yy HH:mm"
-        let string = formatter.string(from: date)
-        
-    }
-        
+//    func dateFormatter() -> String {
+//        let date = Date()
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "MMM d/yy HH:mm"
+//        let string = formatter.string(from: date)
+//        return string
+//    }
+//        
 }
 
 

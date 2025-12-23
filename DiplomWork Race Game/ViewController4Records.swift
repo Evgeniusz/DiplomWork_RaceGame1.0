@@ -9,7 +9,7 @@ import SnapKit
 
 class ViewController4Records: UIViewController {
     let saver = SaveLoadManager()
-    var savedInformation = Parameter(name: "", car: 0, border: 0, timer: 0)
+    var savedInformation = Parameter(name: "", car: 0, border: 0, timer: 0, date: "")
     let standartOfsset: CGFloat = 16
     var resultDefaultArray : [Parameter] = []
     var firstStart = 0
@@ -80,7 +80,7 @@ class ViewController4Records: UIViewController {
         currentPlayResult = text
         
         guard let data = saver.loadDefaults() else {return}
-        savedInformation = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer)
+        savedInformation = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer, date: data.date)
         
         if savedInformation.timer > 0 && currentPlayResult == "zero" {
             resultDefaultArray.append(savedInformation)
@@ -164,16 +164,16 @@ class ViewController4Records: UIViewController {
     // MARK: Work with array
     func defaultRecordsBuild(){
         if resultDefaultArray.isEmpty == true {
-            let player1 = Parameter(name: "Harry", car: 1, border: 1, timer: 18)
-            let player2 = Parameter(name: "Alessa", car: 3, border: 1, timer: 32)
-            let player3 = Parameter(name: "Kris", car: 1, border: 2, timer: 16)
-            let player4 = Parameter(name: "Jill", car: 2, border: 1, timer: 90)
-            let player5 = Parameter(name: "Ada", car: 3, border: 1, timer: 18)
-            let player6 = Parameter(name: "Klar", car: 1, border: 1, timer: 34)
-            let player7 = Parameter(name: "Leon", car: 1, border: 3, timer: 56)
-            let player8 = Parameter(name: "Deacon", car: 2, border: 3, timer: 47)
-            let player9 = Parameter(name: "Boozer", car: 1, border: 1, timer: 89)
-            let player10 = Parameter(name: "Geralt", car: 3, border: 2, timer: 100)
+            let player1 = Parameter(name: "Harry", car: 1, border: 1, timer: 18, date: "Mar 15/25 14:30")
+            let player2 = Parameter(name: "Alessa", car: 3, border: 1, timer: 32, date: "Jul 3/25 09:15")
+            let player3 = Parameter(name: "Kris", car: 1, border: 2, timer: 16, date: "Nov 22/24 18:45")
+            let player4 = Parameter(name: "Jill", car: 2, border: 1, timer: 90, date: "Jan 7/25 23:10")
+            let player5 = Parameter(name: "Ada", car: 3, border: 1, timer: 18, date: "Sep 30/25 06:20")
+            let player6 = Parameter(name: "Klar", car: 1, border: 1, timer: 34, date: "May 18/23 12:00")
+            let player7 = Parameter(name: "Leon", car: 1, border: 3, timer: 56, date: "Aug 11/25 16:55")
+            let player8 = Parameter(name: "Deacon", car: 2, border: 3, timer: 47, date: "Dec 25/24 00:01")
+            let player9 = Parameter(name: "Boozer", car: 1, border: 1, timer: 89, date: "Apr 1/25 08:30")
+            let player10 = Parameter(name: "Geralt", car: 3, border: 2, timer: 100, date: "Oct 31/24 20:00")
             resultDefaultArray = [player1, player2, player3, player4, player5, player6, player7, player8, player9, player10]
         } else {
             return
@@ -191,7 +191,7 @@ class ViewController4Records: UIViewController {
             rowStack.layer.borderColor = UIColor.clear.cgColor
             let carName = carName(for: lines.car)
             let borderName = borderName(for: lines.border)
-            let cell = [lines.name, carName, borderName, String(lines.timer)]
+            let cell = [lines.name, carName, borderName, String(lines.timer), lines.date]
             for (_, data) in cell.enumerated() {
                 let rows = UIStackView()
                 rows.axis = .vertical
@@ -202,7 +202,7 @@ class ViewController4Records: UIViewController {
                 label.text = data
                 label.textAlignment = .center
                 label.numberOfLines = 0
-                label.font = .systemFont(ofSize: 20)
+                label.font = .systemFont(ofSize: 15)
                 rows.addArrangedSubview(label)
                 label.snp.makeConstraints { make in
                     make.edges.equalToSuperview()
