@@ -188,3 +188,54 @@ class RoadAnimationController: UIViewPropertyAnimator {
 //}
     
 
+// MARK: From records page stackView
+// ONE
+//    private let verticalStack: UIStackView = {
+//        let stack = UIStackView()
+//        stack.axis = .vertical
+//        stack.distribution = .equalSpacing
+//        stack.alignment = .fill
+//        stack.spacing = 0
+//        return stack
+//    }()
+// TWO
+//        view.addSubview(verticalStack)
+// THREE
+//verticalStack.snp.makeConstraints { make in
+//    make.top.equalTo(alphaViewForTabl).offset(standartOfsset)
+//    make.left.equalTo(alphaViewForTabl.snp.right).offset(400)
+//}
+// FOUR
+//verticalStack.snp.remakeConstraints { make in
+//    make.top.left.equalTo(alphaViewForTabl).offset(standartOfsset)
+//    make.right.equalTo(alphaViewForTabl).inset(standartOfsset)
+//}
+// FIVE
+//for (_, lines) in resultDefaultArray.enumerated(){
+//            let rowStack = UIStackView()
+//            rowStack.axis = .horizontal
+//            rowStack.spacing = 0
+//            rowStack.distribution = .fillEqually
+//            rowStack.layer.borderWidth = 1
+//            rowStack.layer.borderColor = UIColor.clear.cgColor
+//            let carName = carName(for: lines.car)
+//            let borderName = borderName(for: lines.border)
+//            let cell = [lines.name, carName, borderName, String(lines.timer), lines.date]
+//            for (_, data) in cell.enumerated() {
+//                let rows = UIStackView()
+//                rows.axis = .vertical
+//                rowStack.addArrangedSubview(rows)
+//                rows.layer.borderWidth = 1
+//                rows.layer.borderColor = UIColor.clear.cgColor
+//                let label = UILabel()
+//                label.text = data
+//                label.textAlignment = .center
+//                label.numberOfLines = 0
+//                label.font = .systemFont(ofSize: 15)
+//                rows.addArrangedSubview(label)
+//                label.snp.makeConstraints { make in
+//                    make.edges.equalToSuperview()
+//                }
+//            }
+//            verticalStack.addArrangedSubview(rowStack)
+//        }

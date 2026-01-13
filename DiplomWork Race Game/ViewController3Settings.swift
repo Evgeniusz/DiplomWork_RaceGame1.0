@@ -11,17 +11,23 @@ import Foundation
 class ViewController3Settings: UIViewController {
     
     let saver = SaveLoadManager()
+    var recognizre = UITapGestureRecognizer()
     var standartHeightToLabelsButtons: CGFloat = 50
     var standartOffsetBetweenObjexts: CFloat = 30
     let standartOffsetLeftRight: CGFloat = 16
     var standartHeightToObjects: CGFloat = 150
+    var radius: CGFloat = 75
     var counterCars = 1
     var counterBarriers = 1
     var name = String()
-    var gameSettings = Parameter(name: "", car: 0, border: 0, timer: 0, date: "")
+    var gameSettings = Parameter(name: "Player", car: 1, border: 1, timer: 0, date: "")
     var seconds: Int = 0
     var userImageName = ""
     var date: String = ""
+    let screenHeight = UIScreen.main.bounds.height
+    let screeenWeight = UIScreen.main.bounds.width
+    let stammWeight:CGFloat = 402
+    let stammHeight:CGFloat = 874
     
     private let imageBackground: UIImageView = {
         let image = UIImageView()
@@ -31,14 +37,14 @@ class ViewController3Settings: UIViewController {
     
     private let containerCircle: UIView = {
         let object = UIView()
-        object.roundCorners(radius: 75)
+//        object.roundCorners(radius: radius)
         return object
     }()
     
     private let playerImageCircle: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFill
-        image.roundCorners(radius: 75)
+//        image.roundCorners(radius: 75)
         image.layer.borderWidth = 2
         image.layer.borderColor = .init(red: 255, green: 255, blue: 255, alpha: 1)
         image.alpha = 0.7
@@ -162,6 +168,7 @@ class ViewController3Settings: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        cinfigureDimensionsScreen(height: screenHeight, width: screeenWeight)
         start()
         buttonSettingsAction()
         buttonLeftActionCars()
@@ -174,11 +181,35 @@ class ViewController3Settings: UIViewController {
         motionPictureCar()
         motionPictureBarrier()
         addPhotoImageButton()
+        configureRecognizer()
+        textField.delegate = self
+    }
+    
+    func configureRecognizer() {
+        recognizre = UITapGestureRecognizer(target: self, action: #selector(recognize))
+        view.addGestureRecognizer(recognizre)
+    }
+    
+    @objc func recognize(){
+        textField.endEditing(true)
     }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         containerCircle.dropShadow(radius: 15)
+    }
+    
+    func cinfigureDimensionsScreen (height: CGFloat, width: CGFloat) {
+        if height < stammHeight, width < stammWeight {
+            standartHeightToLabelsButtons = 40
+            standartOffsetBetweenObjexts = 20
+            standartHeightToObjects = 120
+            containerCircle.roundCorners(radius: standartHeightToObjects/2)
+            playerImageCircle.roundCorners(radius: standartHeightToObjects/2)
+        } else {
+            containerCircle.roundCorners(radius: standartHeightToObjects)
+            playerImageCircle.roundCorners(radius: standartHeightToObjects)
+        }
     }
     
     //MARK: Actions to buttons
@@ -559,9 +590,14 @@ class ViewController3Settings: UIViewController {
     // MARK: Saver
     func saveInformation(_ parameter: Parameter){
         if let text = textField.text {
-            gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds, date: date)
-            saver.saveDefaults(gameSettings)
-            print(gameSettings.car, gameSettings.border)
+//            if text.count == 0 {     // new line to test default name
+//                gameSettings = Parameter(name: "Player", car: counterCars, border: counterBarriers, timer: seconds, date: date)
+//                saver.saveDefaults(gameSettings)
+//            } else {
+                gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds, date: date)
+                saver.saveDefaults(gameSettings)
+                print(gameSettings.car, gameSettings.border)
+//            }
         }
     }
     
@@ -607,6 +643,8 @@ class ViewController3Settings: UIViewController {
             make.center.equalToSuperview()
         }
     }
+    
+    
    
 }
 
@@ -624,5 +662,25 @@ extension ViewController3Settings: UIImagePickerControllerDelegate, UINavigation
     
     public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true)
+    }
+}
+
+extension ViewController3Settings: UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        return true
+    }
+    
+    func textFieldShouldEndEditing(_ textField: UITextField) -> Bool {
+        textField.endEditing(true)
+        return true
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.endEditing(true)
+        guard let enteredText = textField.text else {
+            return true
+        }
+        
+        return true
     }
 }

@@ -59,15 +59,15 @@ extension UIViewController {
         let crashView = UIImageView()
         
    
-        crashView.image = UIImage(named: "crash")
+        crashView.image = UIImage(named: "crash2")
         crashContainer.addSubview(crashView)
         alert.view.addSubview(crashContainer)
         
         crashView.snp.makeConstraints { make in
             make.top.equalToSuperview().offset(50)
             make.centerX.equalToSuperview()
-            make.left.right.equalToSuperview()
-            make.height.equalTo(crashView.snp.width)
+            make.width.equalTo(200)
+            make.height.equalTo(200)
         }
         
         crashContainer.snp.makeConstraints { make in

@@ -11,18 +11,19 @@ class ViewController4Records: UIViewController {
     let saver = SaveLoadManager()
     var savedInformation = Parameter(name: "", car: 0, border: 0, timer: 0, date: "")
     let standartOfsset: CGFloat = 16
-    var resultDefaultArray : [Parameter] = []
+    private var resultDefaultArray : [Parameter] = []
     var firstStart = 0
     var currentPlayResult = "zero"
     
-    private let verticalStack: UIStackView = {
-        let stack = UIStackView()
-        stack.axis = .vertical
-        stack.distribution = .equalSpacing
-        stack.alignment = .fill
-        stack.spacing = 0
-        return stack
+    private lazy var tableView: UITableView = {
+        let table = UITableView()
+        table.register(ATableViewRecordsCell.self, forCellReuseIdentifier: ATableViewRecordsCell.identifier)
+        table.dataSource = self
+        table.delegate = self
+        return table
     }()
+    
+//  ONE
     
     private let backgroundImage: UIImageView = {
         let image = UIImageView()
@@ -65,13 +66,13 @@ class ViewController4Records: UIViewController {
     }
     
     func start(){
+        tryToLoadArraysResult()
+        defaultRecordsBuild()
+        loadData()
         addSubviews()
         makeAllObjectsPositions()
         actionButtonBack()
         motionInPage()
-        tryToLoadArraysResult()
-        defaultRecordsBuild()
-        loadData()
         stackBuilding()
     }
     
@@ -97,7 +98,9 @@ class ViewController4Records: UIViewController {
         view.addSubview(containerForMotionUnvisible)
         view.addSubview(alphaViewForTabl)
         view.addSubview(buttonBack)
-        view.addSubview(verticalStack)
+        alphaViewForTabl.addSubview(tableView) //add new
+        alphaViewForTabl.isUserInteractionEnabled = true
+// TWO
     }
     
     func makeAllObjectsPositions(){
@@ -107,7 +110,7 @@ class ViewController4Records: UIViewController {
         
         buttonBack.snp.makeConstraints { make in
             make.left.equalToSuperview().offset(standartOfsset)
-            make.top.equalToSuperview().offset(50)
+            make.top.equalToSuperview().offset(standartOfsset*3)
         }
         
         containerForMotionUnvisible.snp.makeConstraints { make in
@@ -121,6 +124,9 @@ class ViewController4Records: UIViewController {
             make.width.equalTo(containerForMotionUnvisible.snp.width)
         }
         
+        tableView.snp.makeConstraints { make in  // add new
+            make.edges.equalToSuperview()
+        }
     }
     
     func motionInPage() {
@@ -130,18 +136,11 @@ class ViewController4Records: UIViewController {
             make.bottom.equalTo(containerForMotionUnvisible).inset(standartOfsset)
             make.width.equalTo(containerForMotionUnvisible.snp.width)
         }
-        
-        verticalStack.snp.makeConstraints { make in
-            make.top.equalTo(alphaViewForTabl).offset(standartOfsset)
-            make.left.equalTo(alphaViewForTabl.snp.right).offset(400)
-        }
-            
+        //THREE
             UIView.animate(withDuration: 0.3) {
-                
             } completion: { _ in
                 self.motionView()
             }
-        
     }
     
     func motionView(){
@@ -151,12 +150,7 @@ class ViewController4Records: UIViewController {
             make.right.equalTo(containerForMotionUnvisible.snp.right).inset(standartOfsset)
             make.bottom.equalTo(containerForMotionUnvisible.snp.bottom).inset(standartOfsset)
         }
-        
-        verticalStack.snp.remakeConstraints { make in
-            make.top.left.equalTo(alphaViewForTabl).offset(standartOfsset)
-            make.right.equalTo(alphaViewForTabl).inset(standartOfsset)
-        }
-        
+        //FOUR
         UIView.animate(withDuration: 1) {
             self.view.layoutIfNeeded()
         }
@@ -182,58 +176,9 @@ class ViewController4Records: UIViewController {
     // MARK: Stack of results building
     func stackBuilding(){
         resultDefaultArray = resultDefaultArray.sorted(by: {$0.timer>$1.timer})
-        for (_, lines) in resultDefaultArray.enumerated(){
-            let rowStack = UIStackView()
-            rowStack.axis = .horizontal
-            rowStack.spacing = 0
-            rowStack.distribution = .fillEqually
-            rowStack.layer.borderWidth = 1
-            rowStack.layer.borderColor = UIColor.clear.cgColor
-            let carName = carName(for: lines.car)
-            let borderName = borderName(for: lines.border)
-            let cell = [lines.name, carName, borderName, String(lines.timer), lines.date]
-            for (_, data) in cell.enumerated() {
-                let rows = UIStackView()
-                rows.axis = .vertical
-                rowStack.addArrangedSubview(rows)
-                rows.layer.borderWidth = 1
-                rows.layer.borderColor = UIColor.clear.cgColor
-                let label = UILabel()
-                label.text = data
-                label.textAlignment = .center
-                label.numberOfLines = 0
-                label.font = .systemFont(ofSize: 15)
-                rows.addArrangedSubview(label)
-                label.snp.makeConstraints { make in
-                    make.edges.equalToSuperview()
-                }
-            }
-            verticalStack.addArrangedSubview(rowStack)
-        }
+//        FIVE
     }
-    
-    private func carName(for car: Int) -> String {
-        var name = ""
-        switch car{
-        case 1: name = "Ferarri"
-        case 2: name = "Bmw M1"
-        case 3: name = "EVO X"
-        default: break
-        }
-        return name
-    }
-    
-    private func borderName(for border: Int) -> String {
-        var name = ""
-        switch border{
-        case 1: name = "Easy"
-        case 2: name = "Medium"
-        case 3: name = "Hard"
-        default: break
-        }
-        return name
-    }
-    
+
     func tryToSveArrayResult(){
         saver.saveArrayTry(resultDefaultArray)
             }
@@ -241,7 +186,32 @@ class ViewController4Records: UIViewController {
     func tryToLoadArraysResult(){
         guard let data = saver.loadArrayTry() else {return}
         resultDefaultArray = data
-        print(resultDefaultArray.count)
-        print("done")
     }
+}
+
+extension ViewController4Records: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        resultDefaultArray.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: ATableViewRecordsCell.identifier, for: indexPath) as? ATableViewRecordsCell else {return UITableViewCell()}
+        
+        cell.configure(with: resultDefaultArray[indexPath.row])
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath){
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
+    
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?{
+        if section == 0 {
+            return "Name            Difficult            Time             Date"
+        } else {
+            return "No one results in table"
+        }
+    }
+    
 }
