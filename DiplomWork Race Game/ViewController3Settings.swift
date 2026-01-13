@@ -207,8 +207,8 @@ class ViewController3Settings: UIViewController {
             containerCircle.roundCorners(radius: standartHeightToObjects/2)
             playerImageCircle.roundCorners(radius: standartHeightToObjects/2)
         } else {
-            containerCircle.roundCorners(radius: standartHeightToObjects)
-            playerImageCircle.roundCorners(radius: standartHeightToObjects)
+            containerCircle.roundCorners(radius: standartHeightToObjects/2)
+            playerImageCircle.roundCorners(radius: standartHeightToObjects/2)
         }
     }
     
@@ -590,14 +590,9 @@ class ViewController3Settings: UIViewController {
     // MARK: Saver
     func saveInformation(_ parameter: Parameter){
         if let text = textField.text {
-//            if text.count == 0 {     // new line to test default name
-//                gameSettings = Parameter(name: "Player", car: counterCars, border: counterBarriers, timer: seconds, date: date)
-//                saver.saveDefaults(gameSettings)
-//            } else {
                 gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds, date: date)
                 saver.saveDefaults(gameSettings)
                 print(gameSettings.car, gameSettings.border)
-//            }
         }
     }
     
