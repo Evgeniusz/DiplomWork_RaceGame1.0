@@ -85,7 +85,6 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         self.uptimizationSizes()
         self.firstStart()
-        print(offsetBetweenButtons)
         // Do any additional setup after loading the view.
     }
     
@@ -103,7 +102,6 @@ class ViewController: UIViewController {
         self.goToStartGameAction()
         self.goToSettingsPageAction()
         self.goToReccordsPageAction()
-        print ("\(screenWidth) width - \(screenHeight) height")
                 
     }
     // MARK: Actions to buttons

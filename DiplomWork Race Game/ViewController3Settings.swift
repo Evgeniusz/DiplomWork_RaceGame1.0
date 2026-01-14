@@ -217,7 +217,6 @@ class ViewController3Settings: UIViewController {
     func addPhotoImageButton(){
         let action = UIAction{_ in
             self.showImagePickerAlert()
-            print("done")
         }
         addImageButton.addAction(action, for: .touchUpInside)
     }
@@ -238,7 +237,6 @@ class ViewController3Settings: UIViewController {
         let action = UIAction(){_ in
             self.counterCars-=1
             self.switcher()
-            print(self.counterCars)
         }
         buttonLeftCar.addAction(action, for: .touchUpInside)
     }
@@ -247,7 +245,6 @@ class ViewController3Settings: UIViewController {
         let action = UIAction(){_ in
             self.counterCars+=1
             self.switcher()
-            print(self.counterCars)
         }
         buttonRightCar.addAction(action, for: .touchUpInside)
     }
@@ -256,7 +253,6 @@ class ViewController3Settings: UIViewController {
         let action = UIAction{_ in
             self.counterBarriers -= 1
             self.switcher()
-            print(self.counterBarriers)
         }
         buttonLeftBarrier.addAction(action, for: .touchUpInside)
     }
@@ -265,7 +261,6 @@ class ViewController3Settings: UIViewController {
         let action = UIAction{_ in
             self.counterBarriers += 1
             self.switcher()
-            print(self.counterBarriers)
         }
         buttonRightBarrier.addAction(action, for: .touchUpInside)
     }
@@ -592,7 +587,6 @@ class ViewController3Settings: UIViewController {
         if let text = textField.text {
                 gameSettings = Parameter(name: text, car: counterCars, border: counterBarriers, timer: seconds, date: date)
                 saver.saveDefaults(gameSettings)
-                print(gameSettings.car, gameSettings.border)
         }
     }
     

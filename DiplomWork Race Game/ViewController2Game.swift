@@ -15,6 +15,7 @@ class ViewController2Game: UIViewController {
     var recognizer = UIGestureRecognizer()
     var longTapRecognizer = UILongPressGestureRecognizer()
     var timer = Timer()
+    var score: Int = 0
     var seconds = 0
     var intersectTimer = Timer()
     var timerLR = Timer()
@@ -165,6 +166,15 @@ class ViewController2Game: UIViewController {
         return button
     }()
     
+    private let scoreLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .white
+        label.backgroundColor = .clear
+        label.font = .systemFont(ofSize: 30, weight: .bold)
+        label.numberOfLines = 0
+        return label
+    }()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         firstStart()
@@ -194,7 +204,7 @@ class ViewController2Game: UIViewController {
         buttonBackAction()
         carsOnFirstScreenBeforeStart()
         carsOnFirstScreenBeforeStart2()
-        
+        scoreLabel.isHidden = true
     }
     
     func forRecordsSaveFunctionLoadData(){
@@ -212,6 +222,7 @@ class ViewController2Game: UIViewController {
         motionObjectContainer.addSubview(car)
         motionObjectContainer.addSubview(leftRoadContainer)
         motionObjectContainer.addSubview(rightRoadContainer)
+        view.addSubview(scoreLabel)                                //here score label
         view.addSubview(buttonStart)
         view.addSubview(buttonLeft)
         view.addSubview(buttonRight)
@@ -296,7 +307,7 @@ class ViewController2Game: UIViewController {
         
         leftRoadContainer.snp.makeConstraints { make in
             make.left.top.bottom.equalToSuperview()
-            make.width.equalTo(50)
+            make.width.equalTo(buttonsStandartOffsetInset)
         }
         
         rightRoadContainer.snp.makeConstraints { make in
@@ -312,6 +323,11 @@ class ViewController2Game: UIViewController {
         borderScreenLineRight.snp.makeConstraints { make in
             make.left.equalTo(rightRoadContainer.snp.right)
             make.height.width.equalTo(borderScreenLineLeft)
+        }
+        
+        scoreLabel.snp.makeConstraints { make in
+            make.centerX.equalToSuperview()
+            make.top.equalToSuperview().offset(buttonsStandartOffsetInset)
         }
         
         //        MARK: First screen inveroment build, static - not animation
@@ -384,9 +400,8 @@ class ViewController2Game: UIViewController {
     
 
     func motion(){     //Try Work with Motion Animator
-    print ("motion block One")
             pauseMotionController = 1
-        bigCarsBuildThirdVar(controller: pauseMotionController)
+            bigCarsBuildThirdVar(controller: pauseMotionController)
             roadFrameContainer.bringSubviewToFront(imageRoad)
             roadFrameContainer.sendSubviewToBack(imageRoad3)
             imageRoad.snp.remakeConstraints { make in
@@ -410,7 +425,6 @@ class ViewController2Game: UIViewController {
         }
 
     func motion2(){
-        print ("motion block Two")
         pauseMotionController = 6
         imageRoad.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad2)
@@ -455,7 +469,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion4(){
-        print ("motion block Four")
         pauseMotionController = 5
         imageRoad2.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad3)
@@ -478,7 +491,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion5(){                                                  // try with motion Animations
-        print ("motion block Five")
         roadFrameContainer.bringSubviewToFront(imageRoad3)
         pauseMotionController = 3
         imageRoad3.snp.remakeConstraints { make in
@@ -503,7 +515,6 @@ class ViewController2Game: UIViewController {
     }
     
     func motion6(){
-        print ("motion block Six")
         pauseMotionController = 6
         imageRoad3.removeFromSuperview()
         roadFrameContainer.bringSubviewToFront(imageRoad)
@@ -1089,7 +1100,6 @@ class ViewController2Game: UIViewController {
             guard let self = self else {return}
             secondsBeforeStart+=1
             if secondsBeforeStart % 2 == 0 && someCarForRandomCarsInGame == nil && motionAnimatorCarOne == nil{
-                print ("Car Build")
                 let changeCar = Int.random(in: 0..<self.arrayCarsR.count)
                 let nameC = self.arrayCarsR[changeCar]
                 someCar.image = UIImage(named: nameC)
@@ -1108,8 +1118,6 @@ class ViewController2Game: UIViewController {
                     self.motionAnimatorCarOne = nil
                 }
                 motionAnimatorCarOne?.startAnimation()
-            } else {
-                print ("Wait for delition")
             }
             
         }
@@ -1193,7 +1201,7 @@ class ViewController2Game: UIViewController {
             nameCarBySwitch = arrayCarsImagesNames[2]
             return }
         gameParametr = Parameter(name: data.name, car: data.car, border: data.border, timer: data.timer, date:data.date)
-        print("here IS!!!!! \(gameParametr.car)")
+        
         if data.car == 3 {
             car.image = UIImage(named: "evoX")
             nameCarBySwitch = arrayCarsImagesNames[2]
@@ -1211,7 +1219,6 @@ class ViewController2Game: UIViewController {
     func saveData(){
         gameParametr.timer = seconds
         gameParametr.date = currentDate
-//        print("look timer is \(gameParametr.timer)")
         saver.saveDefaults(gameParametr)
     }
     
@@ -1225,12 +1232,15 @@ class ViewController2Game: UIViewController {
             let thinObject = views.frame.width < 20
             let carCollisionFrame = viewFrame.insetBy(dx: 10, dy: 10)
             let carGeneralColisionFrame = car.frame.insetBy(dx: 10, dy: 10)
+            let carBoldFrameForIntersectsForScoresCount = car.frame.offsetBy(dx: 20, dy: 20)  // method which made unvisual borders of car
             if thinObject {
                 if carGeneralColisionFrame.intersects(viewFrame){
                     intersectionAllert()
                     intersectTimer.invalidate()
                     buttonLeft.isEnabled = false
                     buttonRight.isEnabled = false
+                    self.scoreLabel.isHidden = false
+                    self.scoreLabel.text = "Total Score: \(self.seconds)"
                 }
             } else if carGeneralColisionFrame.intersects(carCollisionFrame) {
                 print ("cтолкнулся с \(views)") //проверка метода интерсектс
@@ -1238,10 +1248,18 @@ class ViewController2Game: UIViewController {
                 intersectTimer.invalidate()
                 buttonLeft.isEnabled = false
                 buttonRight.isEnabled = false
+                self.scoreLabel.isHidden = false
+                self.scoreLabel.text = "Total Score: \(self.seconds)"
+            }
+            if carBoldFrameForIntersectsForScoresCount.intersects(viewFrame) {    //count scores
+                score += 1
+                print("THE SCORE NOW IS \(score)")
             }
             
         }
     }
+    
+   
     
     func intersectTimerOn(){
         intersectTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) {[weak self] intersectTimer in

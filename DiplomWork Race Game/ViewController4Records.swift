@@ -208,7 +208,7 @@ extension ViewController4Records: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?{
         if section == 0 {
-            return "Name            Difficult            Time             Date"
+            return "Name            Difficult            Score             Date"
         } else {
             return "No one results in table"
         }
