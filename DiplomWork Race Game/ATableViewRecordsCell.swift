@@ -99,9 +99,9 @@ final class ATableViewRecordsCell: UITableViewCell {
     func carName(for car: Int) -> String {
         var name = ""
         switch car{
-        case 1: name = "Ferarri"
-        case 2: name = "Bmw M1"
-        case 3: name = "EVO X"
+        case 1: name = "Ferarri".localized
+        case 2: name = "Bmw M1".localized
+        case 3: name = "EVO X".localized
         default: break
         }
         return name
@@ -110,9 +110,9 @@ final class ATableViewRecordsCell: UITableViewCell {
     func borderName(for border: Int) -> String {
         var name = ""
         switch border{
-        case 1: name = "Easy"
-        case 2: name = "Medium"
-        case 3: name = "Hard"
+        case 1: name = "Easy".localized
+        case 2: name = "Medium".localized
+        case 3: name = "Hard".localized
         default: break
         }
         return name

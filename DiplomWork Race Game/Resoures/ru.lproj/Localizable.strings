@@ -1,0 +1,48 @@
+/* 
+  Localizable.strings
+  DiplomWork Race Game
+
+  Created by Apple on 31.01.26.
+  
+*/
+"Push" = "Нажми";
+"START" = "СТАРТ";
+"maboy" = "мабой";
+"Settings" = "Настройки";
+"Records" = "Рекорды";
+"Player" = "Игрок";
+"Pause" = "Пауза";
+"Wait for you" = "Ждем тебя";
+"Total Score:" = "Сумма очков:";
+"You says you anderstand this theme" = "Ты говорил ты шаришь в этой теме";
+"addImage" = "ДобавитьИзображение";
+"< Settings" = "< Настройки";
+"< Records" = "< Рекорды";
+"Choose car" = "Выбери авто";
+"Choose barrier" = "Выбери препятствие";
+"Harry" = "Гарри";
+"Alessa" = "Алесса";
+"Kris" = "Крис";
+"Jill" = "Джилл";
+"Ada" = "Ада";
+"Klar" = "Клер";
+"Leon" = "Леон";
+"Deacon" = "Диакон";
+"Boozer" = "Бухарь";
+"Geralt" = "Геральт";
+"No one results in table" = "Нет результатов";
+"Name            Difficult            Score             Date" = "Имя             Сложность           Очки             Дата";
+"Choose Photo" = "Выбрать фото";
+"Camera" = "Камера";
+"Memory Library" = "Память";
+"Back" = "Назад";
+"Ferarri" = "Ферарри";
+"Bmw M1" = "БМВ M1";
+"EVO X" = "Эво X";
+"Easy" = "Легко";
+"Medium" = "Средне";
+"Hard" = "Тяжело";
+"Back to game" = "Вернуться в игру";
+"Main menu" = "Главное меню";
+"Restart" = "Начать заново";
+"Menu" = "Меню";

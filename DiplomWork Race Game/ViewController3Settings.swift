@@ -55,14 +55,14 @@ class ViewController3Settings: UIViewController {
     private let addImageButton: UIButton = {
         let button = UIButton()
         button.alpha = 1
-        button.setTitle("addImage", for: .normal)
+        button.setTitle("addImage".localized, for: .normal)
         button.setImage(UIImage(named: "addImage"), for: .normal)
         return button
     }()
     
     private let buttonSettingsBack: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("< Settings", for: .normal)
+        button.setTitle("< Settings".localized, for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 40, weight: .light)
         button.titleLabel?.textAlignment = .left
@@ -72,14 +72,14 @@ class ViewController3Settings: UIViewController {
     private let textField: UITextField = {
         let textField = UITextField()
         textField.backgroundColor = .white.withAlphaComponent(0.7)
-        textField.placeholder = "Player"
+        textField.placeholder = "Player".localized
         textField.textAlignment = .center
         return textField
     }()
     
     private let labelToChooseCar: UILabel = {
         let label = UILabel()
-        label.text = "Choose car"
+        label.text = "Choose car".localized
         label.textAlignment = .left
         label.textColor = .white
         label.font = .systemFont(ofSize: 20)
@@ -88,7 +88,7 @@ class ViewController3Settings: UIViewController {
     
     private let labelToChooseBarrier: UILabel = {
         let label = UILabel()
-        label.text = "Choose barrier"
+        label.text = "Choose barrier".localized
         label.textAlignment = .left
         label.textColor = .white
         label.font = .systemFont(ofSize: 20)
@@ -608,15 +608,15 @@ class ViewController3Settings: UIViewController {
     }
     
     private func showImagePickerAlert(){
-        let alert = UIAlertController(title: "Choose Photo", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "Choose Photo".localized, message: nil, preferredStyle: .actionSheet)
         
-        let camera = UIAlertAction(title: "Camera", style: .default) { [weak self] _ in
+        let camera = UIAlertAction(title: "Camera".localized, style: .default) { [weak self] _ in
             self?.imagePicker(.camera)
         }
-        let memory = UIAlertAction(title: "Memory Library", style: .default) {[weak self] _ in
+        let memory = UIAlertAction(title: "Memory Library".localized, style: .default) {[weak self] _ in
             self?.imagePicker(.photoLibrary)
         }
-        let back = UIAlertAction(title: "Back", style: .cancel)
+        let back = UIAlertAction(title: "Back".localized, style: .cancel)
         
         alert.addAction(camera)
         alert.addAction(memory)

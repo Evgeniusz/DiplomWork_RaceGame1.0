@@ -82,6 +82,7 @@ class ViewController2Game: UIViewController {
         let date = Date()
         let formatter = DateFormatter()
         formatter.dateFormat = "MMM d/yy HH:mm"
+        formatter.locale = Locale.current
         let string = formatter.string(from: date)
         return string
     }()
@@ -89,7 +90,7 @@ class ViewController2Game: UIViewController {
     
     private let backButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("< Back", for: .normal)
+        button.setTitle("< Back".localized, for: .normal)
         button.setTitleColor(.white, for: .normal)
         return button
     }()
@@ -703,7 +704,7 @@ class ViewController2Game: UIViewController {
     //MARK: Work with closure
     func buttonBackAction(){
         let action = UIAction {_ in
-            self.alertBackPause("Pause", "Wait for you", returnHandlerAction: {
+            self.alertBackPause("Pause".localized, "Wait for you".localized, returnHandlerAction: {
                 self.backToGame()
             }, quitActionHandler:  {
                 self.saveData()
@@ -1240,7 +1241,7 @@ class ViewController2Game: UIViewController {
                     buttonLeft.isEnabled = false
                     buttonRight.isEnabled = false
                     self.scoreLabel.isHidden = false
-                    self.scoreLabel.text = "Total Score: \(self.seconds)"
+                    self.scoreLabel.text = "Total Score: \(self.seconds)".localized
                 }
             } else if carGeneralColisionFrame.intersects(carCollisionFrame) {
                 print ("cтолкнулся с \(views)") //проверка метода интерсектс
@@ -1249,7 +1250,7 @@ class ViewController2Game: UIViewController {
                 buttonLeft.isEnabled = false
                 buttonRight.isEnabled = false
                 self.scoreLabel.isHidden = false
-                self.scoreLabel.text = "Total Score: \(self.seconds)"
+                self.scoreLabel.text = "Total Score: \(self.seconds)".localized
             }
             if carBoldFrameForIntersectsForScoresCount.intersects(viewFrame) {    //count scores
                 score += 1
@@ -1273,7 +1274,7 @@ class ViewController2Game: UIViewController {
         self.saveData()
         self.pause()
         
-        self.allertIntersection("Ты говорил ты шаришь в этой теме", restartButton: {
+        self.allertIntersection("You says you anderstand this theme".localized, restartButton: {
             self.stopGame()
             self.restartGame()
             }, mainMenuButton: {

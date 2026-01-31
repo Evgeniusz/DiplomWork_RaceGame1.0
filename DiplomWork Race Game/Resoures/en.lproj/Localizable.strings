@@ -1,0 +1,48 @@
+/* 
+  Localizable.strings
+  DiplomWork Race Game
+
+  Created by Apple on 31.01.26.
+  
+*/
+"Push" = "Push";
+"START" = "START";
+"maboy" = "maboy";
+"Settings" = "Settings";
+"Records" = "Records";
+"Player" = "Player";
+"Pause" = "Pause";
+"Wait for you" = "Wait for you";
+"Total Score:" = "Total Score:";
+"You says you anderstand this theme" = "You says you anderstand this theme";
+"addImage" = "addImage";
+"< Settings" = "< Settings";
+"< Records" = "< Records";
+"Choose car" = "Choose car";
+"Choose barrier" = "Choose barrier";
+"Harry" = "Harry";
+"Alessa" = "Alessa";
+"Kris" = "Kris";
+"Jill" = "Jill";
+"Ada" = "Ada";
+"Klar" = "Klar";
+"Leon" = "Leon";
+"Deacon" = "Deacon";
+"Boozer" = "Boozer";
+"Geralt" = "Geralt";
+"No one results in table" = "No one results in table";
+"Name            Difficult            Score             Date" = "Name            Difficult            Score             Date";
+"Choose Photo" = "Choose Photo";
+"Camera" = "Camera";
+"Memory Library" = "Memory Library";
+"Back" = "Back";
+"Ferarri" = "Ferarri";
+"Bmw M1" = "Bmw M1";
+"EVO X" = "EVO X";
+"Easy" = "Easy";
+"Medium" = "Medium";
+"Hard" = "Hard";
+"Back to game" = "Back to game";
+"Main menu" = "Main menu";
+"Restart" = "Restart";
+"Menu" = "Menu";

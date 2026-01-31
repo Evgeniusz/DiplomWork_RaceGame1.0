@@ -33,10 +33,10 @@ extension UIViewController {
                         quitActionHandler: (() -> Void)? = nil){
         let alert = UIAlertController(title: title, message: message, preferredStyle: .actionSheet)
         
-        let returnAction = UIAlertAction(title: "Back to game", style: .cancel){ _ in
+        let returnAction = UIAlertAction(title: "Back to game".localized, style: .cancel){ _ in
             returnHandlerAction?()
         }
-        let quitAction = UIAlertAction(title: "Main menu", style: .destructive){_ in
+        let quitAction = UIAlertAction(title: "Main menu".localized, style: .destructive){_ in
             quitActionHandler?()
         }
         alert.addAction(returnAction)
@@ -48,10 +48,10 @@ extension UIViewController {
     func allertIntersection(_ title: String, restartButton: (()->Void)? = nil, mainMenuButton: (()->Void)? = nil){
         let alert = UIAlertController(title: title, message: nil, preferredStyle: .actionSheet)
         
-        let restartButton = UIAlertAction(title: "Restart", style: .cancel) {_ in
+        let restartButton = UIAlertAction(title: "Restart".localized, style: .cancel) {_ in
             restartButton?()
         }
-        let mainMenu = UIAlertAction(title: "Menu", style: .destructive){_ in
+        let mainMenu = UIAlertAction(title: "Menu".localized, style: .destructive){_ in
             mainMenuButton?()
         }
         

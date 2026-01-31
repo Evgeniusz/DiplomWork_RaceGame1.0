@@ -12,9 +12,9 @@ import SnapKit
 class ViewController: UIViewController {
     
     let screen = UIScreen.main.bounds
-    var textOnMainMutableOne = "Push"
-    var textOnMainMutableTwo = "START"
-    var textOnMainMutableThree = "maboy"
+    var textOnMainMutableOne = "Push".localized
+    var textOnMainMutableTwo = "START".localized
+    var textOnMainMutableThree = "maboy".localized
     let screenWidth = UIScreen.main.bounds.width
     let screenHeight = UIScreen.main.bounds.height
     let stammWeight:CGFloat = 402
@@ -45,7 +45,7 @@ class ViewController: UIViewController {
     
     private let buttonStartGame: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("START", for: .normal)
+        button.setTitle("START".localized, for: .normal)
         button.setTitleColor(.white, for: .normal)
 //        button.titleLabel?.font = UIFont(name: "Konstant", size: 20)
         button.titleLabel?.font = .boldSystemFont(ofSize: 20)
@@ -59,7 +59,7 @@ class ViewController: UIViewController {
     
     private let buttonSettings: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Settings", for: .normal)
+        button.setTitle("Settings".localized, for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .boldSystemFont(ofSize: 20)
         button.backgroundColor = UIColor(red: 252/255, green: 208/255, blue: 0, alpha: 1)
@@ -71,7 +71,7 @@ class ViewController: UIViewController {
     
     private let buttonRecords: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Records", for: .normal)
+        button.setTitle("Records".localized, for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .boldSystemFont(ofSize: 20)
         button.backgroundColor =  UIColor(red: 66/255, green: 177/255, blue: 51/255, alpha: 1)

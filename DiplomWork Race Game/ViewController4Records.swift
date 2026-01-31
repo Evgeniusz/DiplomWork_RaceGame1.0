@@ -33,7 +33,7 @@ class ViewController4Records: UIViewController {
     
     private let buttonBack: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("< Records", for: .normal)
+        button.setTitle("< Records".localized, for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 40, weight: .light)
         button.titleLabel?.textAlignment = .left
@@ -158,16 +158,16 @@ class ViewController4Records: UIViewController {
     // MARK: Work with array
     func defaultRecordsBuild(){
         if resultDefaultArray.isEmpty == true {
-            let player1 = Parameter(name: "Harry", car: 1, border: 1, timer: 18, date: "Mar 15/25 14:30")
-            let player2 = Parameter(name: "Alessa", car: 3, border: 1, timer: 32, date: "Jul 3/25 09:15")
-            let player3 = Parameter(name: "Kris", car: 1, border: 2, timer: 16, date: "Nov 22/24 18:45")
-            let player4 = Parameter(name: "Jill", car: 2, border: 1, timer: 90, date: "Jan 7/25 23:10")
-            let player5 = Parameter(name: "Ada", car: 3, border: 1, timer: 18, date: "Sep 30/25 06:20")
-            let player6 = Parameter(name: "Klar", car: 1, border: 1, timer: 34, date: "May 18/23 12:00")
-            let player7 = Parameter(name: "Leon", car: 1, border: 3, timer: 56, date: "Aug 11/25 16:55")
-            let player8 = Parameter(name: "Deacon", car: 2, border: 3, timer: 47, date: "Dec 25/24 00:01")
-            let player9 = Parameter(name: "Boozer", car: 1, border: 1, timer: 89, date: "Apr 1/25 08:30")
-            let player10 = Parameter(name: "Geralt", car: 3, border: 2, timer: 100, date: "Oct 31/24 20:00")
+            let player1 = Parameter(name: "Harry".localized, car: 1, border: 1, timer: 18, date: "Mar 15/25 14:30")
+            let player2 = Parameter(name: "Alessa".localized, car: 3, border: 1, timer: 32, date: "Jul 3/25 09:15")
+            let player3 = Parameter(name: "Kris".localized, car: 1, border: 2, timer: 16, date: "Nov 22/24 18:45")
+            let player4 = Parameter(name: "Jill".localized, car: 2, border: 1, timer: 90, date: "Jan 7/25 23:10")
+            let player5 = Parameter(name: "Ada".localized, car: 3, border: 1, timer: 18, date: "Sep 30/25 06:20")
+            let player6 = Parameter(name: "Klar".localized, car: 1, border: 1, timer: 34, date: "May 18/23 12:00")
+            let player7 = Parameter(name: "Leon".localized, car: 1, border: 3, timer: 56, date: "Aug 11/25 16:55")
+            let player8 = Parameter(name: "Deacon".localized, car: 2, border: 3, timer: 47, date: "Dec 25/24 00:01")
+            let player9 = Parameter(name: "Boozer".localized, car: 1, border: 1, timer: 89, date: "Apr 1/25 08:30")
+            let player10 = Parameter(name: "Geralt".localized, car: 3, border: 2, timer: 100, date: "Oct 31/24 20:00")
             resultDefaultArray = [player1, player2, player3, player4, player5, player6, player7, player8, player9, player10]
         } else {
             return
@@ -208,9 +208,9 @@ extension ViewController4Records: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?{
         if section == 0 {
-            return "Name            Difficult            Score             Date"
+            return "Name            Difficult            Score             Date".localized
         } else {
-            return "No one results in table"
+            return "No one results in table".localized
         }
     }
     
