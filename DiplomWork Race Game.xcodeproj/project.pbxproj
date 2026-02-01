@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		18EFC4452EC62EFE00B3479C /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 18EFC4442EC62EFE00B3479C /* SnapKit */; };
+		18F6916B2F2F5023009220F3 /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 18F6916A2F2F5023009220F3 /* AudioKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +41,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				18F6916B2F2F5023009220F3 /* AudioKit in Frameworks */,
 				18EFC4452EC62EFE00B3479C /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -84,6 +86,7 @@
 			name = "DiplomWork Race Game";
 			packageProductDependencies = (
 				18EFC4442EC62EFE00B3479C /* SnapKit */,
+				18F6916A2F2F5023009220F3 /* AudioKit */,
 			);
 			productName = "DiplomWork Race Game";
 			productReference = 18EFC42B2EC62E6F00B3479C /* DiplomWork Race Game.app */;
@@ -116,6 +119,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				18EFC4432EC62EFE00B3479C /* XCRemoteSwiftPackageReference "SnapKit" */,
+				18F691692F2F5023009220F3 /* XCRemoteSwiftPackageReference "AudioKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 18EFC42C2EC62E6F00B3479C /* Products */;
@@ -361,6 +365,14 @@
 				minimumVersion = 5.7.1;
 			};
 		};
+		18F691692F2F5023009220F3 /* XCRemoteSwiftPackageReference "AudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.5;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -368,6 +380,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 18EFC4432EC62EFE00B3479C /* XCRemoteSwiftPackageReference "SnapKit" */;
 			productName = SnapKit;
+		};
+		18F6916A2F2F5023009220F3 /* AudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 18F691692F2F5023009220F3 /* XCRemoteSwiftPackageReference "AudioKit" */;
+			productName = AudioKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

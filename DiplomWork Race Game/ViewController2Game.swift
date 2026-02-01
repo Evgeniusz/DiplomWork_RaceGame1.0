@@ -7,6 +7,7 @@
 
 import UIKit
 import SnapKit
+import AVFAudio
 
 class ViewController2Game: UIViewController {
     // MARK: Global Data
@@ -77,6 +78,10 @@ class ViewController2Game: UIViewController {
     var someCarFrameForIntersects1: UIView?
     var someCarForRandomCarsInGame2: UIImageView?
     var someCarFrameForIntersects2: UIView?
+    var playerCarSound: AVAudioPlayer?
+    var playerCarCrash: AVAudioPlayer?
+    var playerWizg: AVAudioPlayer?
+    var playerWizgLongRotate: AVAudioPlayer?
     
     let currentDate: String = {
         let date = Date()
@@ -540,7 +545,6 @@ class ViewController2Game: UIViewController {
     func buttonStartAction(){
         let action = UIAction{_ in
             self.intersectTimerOn()
-            
             self.motion()
             self.buttonStart.isHidden = true
             self.buttonLeft.isHidden = false
@@ -562,6 +566,7 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonLeftAction(){
+        playerRotateSound()
         car.image = UIImage(named: "\(nameCarBySwitch)Left")
         carCurrentLeftOffset -= 5
         carCurrentRightOffset += 5
@@ -586,6 +591,7 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonLeftActionLinear(){
+        playerLongRotateSound()
         timerLR = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) {[weak self] timer in    // one more
             guard let self = self else {return}
             if self.buttonLeft.isTouchInside == true {
@@ -641,6 +647,7 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonRightAction(){
+        playerRotateSound()
         car.image = UIImage(named: "\(nameCarBySwitch)Right")
         UIView.animate(withDuration: standartAnimationDuration) {
             //            self.car.center.x += 5
@@ -665,6 +672,7 @@ class ViewController2Game: UIViewController {
     }
     
     func carMoveInButtonRightActionLinear(){
+        playerLongRotateSound()
         timerLR = Timer.scheduledTimer(withTimeInterval: standartAnimationDuration, repeats: true) { [weak self] timer in   // one more
             guard let self = self else { return }
             if self.buttonRight.isTouchInside {
@@ -1241,7 +1249,7 @@ class ViewController2Game: UIViewController {
                     buttonLeft.isEnabled = false
                     buttonRight.isEnabled = false
                     self.scoreLabel.isHidden = false
-                    self.scoreLabel.text = "Total Score: \(self.seconds)".localized
+                    self.scoreLabel.text = "Total Score: ".localized + "\(self.seconds)"
                 }
             } else if carGeneralColisionFrame.intersects(carCollisionFrame) {
                 print ("cтолкнулся с \(views)") //проверка метода интерсектс
@@ -1250,11 +1258,10 @@ class ViewController2Game: UIViewController {
                 buttonLeft.isEnabled = false
                 buttonRight.isEnabled = false
                 self.scoreLabel.isHidden = false
-                self.scoreLabel.text = "Total Score: \(self.seconds)".localized
+                self.scoreLabel.text = "Total Score: ".localized + "\(self.seconds)"
             }
             if carBoldFrameForIntersectsForScoresCount.intersects(viewFrame) {    //count scores
                 score += 1
-                print("THE SCORE NOW IS \(score)")
             }
             
         }
@@ -1263,6 +1270,7 @@ class ViewController2Game: UIViewController {
    
     
     func intersectTimerOn(){
+        audioPlay()
         intersectTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) {[weak self] intersectTimer in
             guard let self = self else {return}
             self.intersectsObjects()
@@ -1271,9 +1279,12 @@ class ViewController2Game: UIViewController {
     }
     
     func intersectionAllert() {
+        playerCrashAudio()
         self.saveData()
         self.pause()
-        
+        DispatchQueue.main.asyncAfter(deadline: .now()) {
+            self.playerCarSound?.stop()
+        }
         self.allertIntersection("You says you anderstand this theme".localized, restartButton: {
             self.stopGame()
             self.restartGame()
@@ -1308,14 +1319,53 @@ class ViewController2Game: UIViewController {
         
     }
     
-//    func dateFormatter() -> String {
-//        let date = Date()
-//        let formatter = DateFormatter()
-//        formatter.dateFormat = "MMM d/yy HH:mm"
-//        let string = formatter.string(from: date)
-//        return string
-//    }
-//        
+    func audioPlay(){
+            guard let sound = Bundle.main.url(forResource: "GoSound", withExtension: "mp3") else {return}
+            
+            try? AVAudioSession.sharedInstance().setCategory(.playback)
+            try? AVAudioSession.sharedInstance().setActive(true)
+        playerCarSound = try? AVAudioPlayer(contentsOf: sound)
+        playerCarSound?.play()
+    }
+    
+    func playerCrashAudio(){
+        guard let crashSound = Bundle.main.url(forResource: "crashSound1", withExtension: "mp3") else {return}
+        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        
+        playerCarCrash = try? AVAudioPlayer(contentsOf: crashSound)
+        playerCarCrash?.play()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+            self.playerCarCrash?.stop()
+        }
+    }
+    
+    func playerRotateSound(){
+        guard let crasSound = Bundle.main.url(forResource: "wizg", withExtension: "mp3") else {return}
+        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        
+        playerWizg = try? AVAudioPlayer(contentsOf: crasSound)
+        playerWizg?.play()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now()+1) {
+            self.playerWizg?.stop()
+        }
+    }
+    
+    func playerLongRotateSound(){
+        guard let rotateSound = Bundle.main.url(forResource: "wizg1", withExtension: "mp3") else {return}
+        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        
+        playerWizgLongRotate = try? AVAudioPlayer(contentsOf: rotateSound)
+        playerWizgLongRotate?.play()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+            self.playerWizgLongRotate?.stop()
+        }
+    }
 }
 
 

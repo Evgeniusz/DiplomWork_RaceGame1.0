@@ -7,6 +7,8 @@
 
 import UIKit
 import SnapKit
+import AudioKit
+import AVFAudio
 
 
 class ViewController: UIViewController {
@@ -107,6 +109,7 @@ class ViewController: UIViewController {
     // MARK: Actions to buttons
     private func goToStartGameAction () {
         let action = UIAction { _ in
+            self.audioTapOnButton()
             self.gamePage()
         }
         buttonStartGame.addAction(action, for: .touchUpInside)
@@ -320,7 +323,20 @@ class ViewController: UIViewController {
         } else if screenHeight == stammHeight {
             coefHeight = 1
         }
+    }
+    
+    func audioTapOnButton(){
+        guard let sound = Bundle.main.url(forResource: "DoorClose", withExtension: "mp3") else {return}
         
+        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        
+        var player = try? AVAudioPlayer(contentsOf: sound)
+        player?.play()
+//        player = try? AVAudioPlayer(contentsOf: sound)
+        DispatchQueue.main.asyncAfter(deadline: .now()+1) {
+            player?.stop()
+        }
         
     }
    
